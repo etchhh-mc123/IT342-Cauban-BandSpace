@@ -18,33 +18,11 @@
 
 ## **2. Project Folder Illustration**
 IT342-Cauban-BandSpace/
-├── .git/                       # Local Git repository configuration
-├── backend/                    # Logic Tier (Spring Boot / Maven)
-│   ├── src/
-│   │   ├── main/
-│   │   │   ├── java/
-│   │   │   │   └── edu/cit/cauban/bandspace/
-│   │   │   │       ├── controller/   # REST API Endpoints (Auth)
-│   │   │   │       ├── model/        # User Entity
-│   │   │   │       └── repository/   # Database queries (JPA)
-│   │   │   └── resources/
-│   │   │       └── application.properties # H2/Database settings
-│   └── pom.xml                 # Maven dependencies
-├── web/                        # Presentation Tier (React + TypeScript)
-│   ├── node_modules/           # (Ignored in Git) Installed libraries
-│   ├── public/                 # Static assets
-│   ├── src/
-│   │   ├── api/                # Axios configuration (axios.ts)
-│   │   ├── pages/              # UI Screens (Login.tsx, Register.tsx)
-│   │   ├── App.tsx             # Main Navigator/Routes
-│   │   ├── index.css           # Tailwind CSS directives
-│   │   └── main.tsx            # React Entry point
-│   ├── package.json            # Frontend dependencies
-│   ├── tailwind.config.js      # CSS configuration
-│   └── tsconfig.json           # TypeScript rules
-├── docs/                       # Project Documentation & Lab Reports
-├── mobile/                     # (Reserved for future development)
-└── TASKLIST.md                 # Development roadmap and status
+├── **backend/** (Spring Boot / Maven Source)
+├── **web/** (React / TypeScript Frontend)
+├── **docs/** (Phase Reports & Instructions)
+├── **mobile/** (Future Android/iOS expansion)
+└── **TASKLIST.md** (Progress tracking)
 
 ---
 
