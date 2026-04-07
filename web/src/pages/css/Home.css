@@ -1,0 +1,205 @@
+/* src/pages/css/Home.css */
+
+:root {
+  --brand-red: #8b0000; 
+  --brand-yellow: #ffb703; 
+  --bg-main: #fcfcfc;
+  --text-dark: #1a1a1a;
+  --text-muted: #555555;
+  --border-color: #e5e5e5;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-dark);
+  line-height: 1.6;
+  font-size: 18px; /* Increased base font size for better readability */
+}
+
+/* Navigation Bar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 5%;
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.nav-brand {
+  font-size: 1.75rem; /* Slightly larger brand text */
+  font-weight: 800;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-red { color: var(--brand-red); }
+.brand-yellow { color: var(--brand-yellow); }
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 1.1rem; /* Bigger navigation links */
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover, .nav-links a.active {
+  color: var(--brand-red);
+}
+
+.nav-auth {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+/* Buttons */
+.btn-outline {
+  background-color: transparent;
+  color: var(--brand-red);
+  border: 1px solid var(--brand-red);
+  padding: 0.6rem 1.5rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 1.05rem; /* Bigger button text */
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-outline:hover {
+  background-color: #fff0f0;
+}
+
+.btn-solid-yellow {
+  background-color: var(--brand-yellow);
+  color: #000000;
+  border: none;
+  padding: 0.6rem 1.5rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 1.05rem; /* Bigger button text */
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-solid-yellow:hover {
+  background-color: #e6a500;
+}
+
+.btn-solid-red {
+  background-color: var(--brand-red);
+  color: #ffffff;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 1.1rem; /* Bigger button text */
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-solid-red:hover {
+  background-color: #6b0000;
+}
+
+/* Hero Section */
+.hero-section {
+  padding: 6rem 5%;
+  background-color: #ffffff;
+}
+
+.hero-content {
+  max-width: 900px; /* Widened to fit the larger text */
+}
+
+.hero-title {
+  font-size: 4.5rem; /* Larger, bolder headline */
+  font-weight: 900;
+  line-height: 1.15;
+  margin-bottom: 1.5rem;
+}
+
+.text-red { color: var(--brand-red); }
+.text-black { color: var(--text-dark); }
+
+.hero-subtitle {
+  font-size: 1.3rem; /* Much more readable subtitle */
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+  max-width: 700px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+/* Features Grid Section */
+.features-section {
+  padding: 5rem 5%;
+  background-color: #fcfcfc;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+  max-width: 1200px;
+}
+
+.feature-card {
+  text-align: left;
+}
+
+.feature-title {
+  font-size: 1.5rem; /* Stronger feature headers */
+  font-weight: 800;
+  color: var(--brand-red);
+  margin-bottom: 1rem;
+}
+
+.feature-description {
+  color: var(--text-muted);
+  font-size: 1.1rem; /* Clearer description text */
+  line-height: 1.6;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .nav-links {
+    display: none; 
+  }
+  
+  .hero-title {
+    font-size: 3rem;
+  }
+  
+  .hero-actions {
+    flex-direction: column;
+    max-width: 300px;
+  }
+}
