@@ -46,7 +46,6 @@ IT342-Cauban-BandSpace/
 ├── mobile/                     # (Reserved for future development)
 └── TASKLIST.md                 # Development roadmap and status
 
----
 
 ## **3. Technical Stack & Dependencies**
 
