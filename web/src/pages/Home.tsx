@@ -1,27 +1,14 @@
 // src/pages/Home.tsx
 import React from 'react';
 import { Link } from 'react-router-dom';
+import Navbar from './components/Navbar'; // Import the dynamic component
 import './css/Home.css';
 
 const Home: React.FC = () => {
   return (
     <div className="home-container">
-      <nav className="navbar">
-        <Link to="/" className="nav-brand">
-          <span className="brand-red">Band</span><span className="brand-yellow">Space</span>
-        </Link>
-        
-        <ul className="nav-links">
-          <li><Link to="/" className="active">Home</Link></li>
-          <li><a href="#studios">Studios</a></li>
-          <li><a href="#bookings">My Bookings</a></li>
-        </ul>
-
-        <div className="nav-auth">
-          <Link to="/login" className="btn-outline">Log in</Link>
-          <Link to="/signup" className="btn-solid-yellow">Sign up</Link>
-        </div>
-      </nav>
+      {/* Dynamic Navbar replaces hardcoded navigation */}
+      <Navbar />
 
       <section className="hero-section">
         <div className="hero-content">
@@ -30,12 +17,12 @@ const Home: React.FC = () => {
             <span className="text-black">Book Your Space.</span>
           </h1>
           <p className="hero-subtitle">
-            The official centralized reservation platform for CIT-U musicians.<br />
-            Check real-time availability and secure rehearsal studios<br />
+            The official centralized reservation platform for CIT-U musicians. 
+            Check real-time availability and secure rehearsal studios 
             instantly without the hassle of walk-ins.
           </p>
           <div className="hero-actions">
-            <a href="#studios" className="btn-solid-red">Browse Studios</a>
+            <Link to="/studios" className="btn-solid-red">Browse Studios</Link>
             <Link to="/login" className="btn-outline">Login to Account</Link>
           </div>
         </div>

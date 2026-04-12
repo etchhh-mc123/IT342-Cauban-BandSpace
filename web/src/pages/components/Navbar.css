@@ -1,0 +1,74 @@
+/* Existing Navbar Styles */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 5%;
+  background-color: #fff;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Auth Section Layout */
+.nav-auth {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem; /* Adds space between buttons or profile/logout */
+}
+
+/* Profile Section Styling */
+.nav-profile-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f8f9fa;
+  padding: 5px 15px 5px 5px;
+  border-radius: 30px; /* Capsule look */
+  border: 1px solid #eee;
+  transition: all 0.2s ease;
+}
+
+.nav-profile-section:hover {
+  background: #f0f0f0;
+  border-color: #ddd;
+}
+
+.nav-avatar-link {
+  display: flex;
+  align-items: center;
+}
+
+.nav-profile-pic {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%; /* Makes the "US" or image a perfect circle */
+  object-fit: cover;
+  border: 2px solid #8b0000;
+  box-shadow: 0 2px 5px rgba(139, 0, 0, 0.2);
+}
+
+/* Logout Button Styling */
+.btn-logout-text {
+  background: none;
+  border: none;
+  color: #666;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: color 0.2s;
+}
+
+.btn-logout-text:hover {
+  color: #8b0000;
+  text-decoration: underline;
+}
+
+/* Fix for the square "US" placeholder in your screenshot */
+.nav-profile-pic[src*="ui-avatars"] {
+  background-color: #8b0000;
+}
