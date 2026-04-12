@@ -1,19 +1,19 @@
 # **BandSpace - Musician Booking & Studio Management System**
 
 ### **Developer:** John Andrew Cauban
-### **Current Status:** **Phase 2 (Design Pattern Refactoring) - COMPLETED**
+### **Current Status:** **Phase 3 (Development & Implementation) - 95% COMPLETED**
 
 ---
 
 ## **1. Project Concept & Flow**
-**BandSpace** is designed to bridge the gap between musicians and recording studios. Following the establishment of the **Security Foundation**, this phase integrated professional design patterns to improve system maintainability.
+**BandSpace** is designed to bridge the gap between musicians and recording studios. Following the **Design Pattern Refactoring**, this phase focused on full-stack implementation, cloud persistence, and the core booking transaction loop.
 
 ### **The Technical Flow**:
 * **Registration:** New users provide details through the React frontend.
-* **Security:** The backend hashes passwords using the **BCrypt** algorithm (12 salt rounds) before saving them to the database.
-* **Global Rules:** A **Singleton Pattern** via the `SystemSettingsManager` centralizes application-wide constants, such as band name character limits, ensuring a single source of truth for system configurations.
-* **Persistence:** User data is stored in a relational table named **USERS**.
-* **Login:** The system validates credentials by comparing raw input against the stored BCrypt hash.
+* **Supabase Integration:** User data and booking records are now persisted in **Supabase (PostgreSQL)** for reliable cloud storage.
+* **Personalization:** Implemented a **Base64** pipeline to store profile pictures directly in the database as `TEXT`.
+* **Booking System:** A real-time reservation system that validates room availability and records bookings with a "Confirmed" status.
+* **Login:** The system validates credentials using **BCrypt** and establishes a persistent session reflected in a reactive **Navbar Capsule**.
 
 ---
 
@@ -21,12 +21,13 @@
 IT342-Cauban-BandSpace/
 ├── **backend/** (Spring Boot / Maven Source)
 │   └── src/main/java/edu/cit/cauban/bandspace/
-│       ├── **config/** (Security & Singleton Configuration)
-│       ├── **controller/** (REST Auth Endpoints)
-│       ├── **service/** (Refactored Business Logic)
-│       └── **model/** (JPA Entities)
+│       ├── **config/** (Security & CORS Configuration)
+│       ├── **controller/** (Auth & Booking Endpoints)
+│       ├── **service/** (Business Logic & Concurrency Control)
+│       └── **model/** (JPA Entities for Users/Rooms/Bookings)
 ├── **web/** (React / TypeScript Frontend)
-├── **docs/** (Phase Reports & Design Pattern Research)
+│   └── src/api/ (Axios API Client definitions)
+├── **docs/** (Phase Reports & Implementation Docs)
 ├── **mobile/** (Future Android/iOS expansion)
 └── **TASKLIST.md** (Progress tracking)
 
@@ -34,31 +35,37 @@ IT342-Cauban-BandSpace/
 ## **3. Technical Stack & Architecture**
 
 ### **Applied Design Patterns**:
-* **Singleton Pattern (Creational):** Implemented in `SystemSettingsManager` to manage global settings and resource efficiency.
+* **Singleton Pattern:** Managed via `SystemSettingsManager` for global application constants.
 
 ### **Frontend (Presentation Tier)**:
-* **Framework:** **React 18** (Classic Template)
-* **Language:** **TypeScript (.tsx)** for strict type safety
-* **API Client:** **Axios** for backend communication
-* **Routing:** **React Router Dom** for navigation
+* **Framework:** **React 18** utilizing **TypeScript (.tsx)** for strict type safety.
+* **State Management:** `localStorage` synchronized with a dynamic **Navbar** for session persistence.
 
 ### **Backend (Logic Tier)**:
-* **Framework:** **Spring Boot 3.x**
-* **Security:** **Spring Security** with **BCrypt** hashing
-* **Database:** **H2 (In-Memory)** for development; transitioning to **Supabase**
+* **Framework:** **Spring Boot 3.x**.
+* **Security:** **Spring Security** with **BCrypt** hashing.
+* **Database:** **Supabase (PostgreSQL)**.
 
 ---
 
 ## **4. Database Schema**
-**Table Name:** `USERS`
+
+**Table: `USERS`**
 * `ID`: *Primary Key (BIGINT)*
 * `FIRST_NAME`: *User's given name (VARCHAR)*
 * `LAST_NAME`: *User's family name (VARCHAR)*
-* `BAND_NAME`: *Optional band association (VARCHAR)*
+* `BAND_NAME`: *Artist group association (VARCHAR)*
+* `PROFILE_PICTURE`: *Base64 encoded string (**TEXT**)*
 * `EMAIL`: *Unique registration email (VARCHAR)*
 * `PASSWORD`: *BCrypt-hashed string (VARCHAR)*
-* `ROLE`: *User permissions (Default: ROLE_USER)*
-* `CREATED_AT`: *Record timestamp*
+
+**Table: `BOOKINGS`**
+* `ID`: *Primary Key (BIGINT)*
+* `USER_ID`: *Foreign Key (Link to USERS)*
+* `ROOM_ID`: *Foreign Key (Link to ROOMS)*
+* `BOOKING_DATE`: *Date of session*
+* `START_TIME`: *LocalTime of session*
+* `STATUS`: *Reservation state (e.g., CONFIRMED)*
 
 ---
 
@@ -69,15 +76,12 @@ Due to lab environment restrictions, run this in the VS Code terminal before exe
 * `Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process`
 
 ### **Running the Application**:
-1.  **Backend:** Launch via `BandspaceApplication.java` in your IDE.
-2.  **Database:** Access H2 Console at `http://localhost:8080/h2-console`.
-    * **JDBC URL:** `jdbc:h2:mem:bandspace_db`
-    * **User:** `sa`
-3.  **Frontend:** Navigate to `/web` and run `npm start`.
+1.  **Backend:** Launch via `BandspaceApplication.java` in IntelliJ IDEA.
+2.  **Frontend:** Navigate to `/web` in VS Code and run `npm start`.
     * **Local Host:** `http://localhost:3000`
 
 ---
 
 ## **6. Version Control**
-The design pattern refactoring work is isolated in the following branch:
-* **Branch:** `feature/design-patterns-refactor`
+The development and implementation work for Phase 3 is isolated in the following branch:
+* **Branch:** `phase3-web-booking`
