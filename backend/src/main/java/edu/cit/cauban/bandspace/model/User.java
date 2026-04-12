@@ -16,13 +16,16 @@ public class User {
     @Column(nullable = false)
     private String lastName;
 
-    private String bandName; // Optional
+    private String bandName;
 
     @Column(nullable = false, unique = true)
     private String email;
 
     @Column(nullable = false)
     private String password;
+
+    @Column(name = "profile_picture")
+    private String profilePicture = "https://ui-avatars.com/api/?background=8b0000&color=fff&name=User";
 
     @Column(nullable = false)
     private String role = "ROLE_USER";
@@ -35,7 +38,7 @@ public class User {
 
     public User() {}
 
-    // Updated Getters and Setters
+    // Getters and Setters
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     public String getFirstName() { return firstName; }
@@ -48,6 +51,8 @@ public class User {
     public void setEmail(String email) { this.email = email; }
     public String getPassword() { return password; }
     public void setPassword(String password) { this.password = password; }
+    public String getProfilePicture() { return profilePicture; }
+    public void setProfilePicture(String profilePicture) { this.profilePicture = profilePicture; }
     public String getRole() { return role; }
     public void setRole(String role) { this.role = role; }
 }

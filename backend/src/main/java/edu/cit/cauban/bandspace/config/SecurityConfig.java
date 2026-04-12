@@ -7,6 +7,11 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+import java.util.Arrays;
 
 @Configuration
 @EnableWebSecurity
@@ -14,31 +19,45 @@ public class SecurityConfig {
 
     @Bean
     public PasswordEncoder passwordEncoder() {
-        // SDD Specification: Use BCrypt with salt rounds = 12
         return new BCryptPasswordEncoder(12);
     }
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
-                // Disable CSRF for local development to allow API testing [cite: 105]
+                // Disable CSRF for development to allow POST requests like /register and /bookings
                 .csrf(csrf -> csrf.disable())
 
-                // Set up authorization rules
+                // Configure CORS to allow React (port 3000) to talk to Spring Boot (port 8080)
+                .cors(cors -> cors.configurationSource(corsConfigurationSource()))
+
                 .authorizeHttpRequests(auth -> auth
-                        // Permit all requests to authentication endpoints [cite: 105, 182]
+                        // Open these doors to everyone for the final submission
                         .requestMatchers("/api/auth/**").permitAll()
-                        // Permit access to the H2 Database Console for the lab
+                        .requestMatchers("/api/rooms/**").permitAll()
+                        .requestMatchers("/api/bookings/**").permitAll() // NEW: Allows booking transactions
                         .requestMatchers("/h2-console/**").permitAll()
-                        // All other requests require authentication
+
                         .anyRequest().authenticated()
                 )
 
-                // Required to allow the H2 Console to load in a browser frame
+                // Required for H2 Console frames
                 .headers(headers -> headers
                         .frameOptions(frame -> frame.disable())
                 );
 
         return http.build();
+    }
+
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
+        CorsConfiguration configuration = new CorsConfiguration();
+        configuration.setAllowedOrigins(Arrays.asList("http://localhost:3000"));
+        configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+        configuration.setAllowedHeaders(Arrays.asList("Authorization", "Content-Type"));
+        configuration.setAllowCredentials(true);
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/**", configuration);
+        return source;
     }
 }

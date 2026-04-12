@@ -41,7 +41,7 @@ public class UserService {
         user.setBandName(request.getBandName());
         user.setEmail(request.getEmail());
 
-        // HASH
+        // SDD Specification: Hash password before saving
         user.setPassword(passwordEncoder.encode(request.getPassword()));
 
         return userRepository.save(user);
@@ -56,5 +56,27 @@ public class UserService {
         }
 
         return user;
+    }
+
+    /**
+     * NEW: Updates the user's artist profile details.
+     * This fixes the error where 'updateUserProfile' could not be resolved in the controller.
+     */
+    public User updateUserProfile(Long id, User updatedData) {
+        return userRepository.findById(id).map(user -> {
+            user.setFirstName(updatedData.getFirstName());
+            user.setLastName(updatedData.getLastName());
+            user.setProfilePicture(updatedData.getProfilePicture());
+
+            // Allow updating the band name as well, keeping the Singleton validation if needed
+            if (updatedData.getBandName() != null) {
+                SystemSettingsManager settings = SystemSettingsManager.getInstance();
+                if (updatedData.getBandName().length() <= settings.MAX_BAND_NAME_LENGTH) {
+                    user.setBandName(updatedData.getBandName());
+                }
+            }
+
+            return userRepository.save(user);
+        }).orElseThrow(() -> new RuntimeException("User not found with id: " + id));
     }
 }
