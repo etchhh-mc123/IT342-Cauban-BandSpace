@@ -1,11 +1,34 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import api from '../../api/axios';
 import './Navbar.css';
 
 const Navbar: React.FC = () => {
   const navigate = useNavigate();
-  const userString = localStorage.getItem('user');
-  const user = userString ? JSON.parse(userString) : null;
+  const [user, setUser] = useState<any>(null);
+
+  const BACKEND_URL = 'http://localhost:8080';
+
+  useEffect(() => {
+    // 1. Instantly load local data
+    const savedUser = localStorage.getItem('user');
+    if (savedUser) {
+      const parsedUser = JSON.parse(savedUser);
+      setUser(parsedUser);
+
+      // 2. Silently fetch fresh data in the background
+      api.get(`/auth/${parsedUser.id}`)
+        .then(response => {
+          const freshUser = response.data;
+          // Update local storage and React state dynamically
+          localStorage.setItem('user', JSON.stringify(freshUser));
+          setUser(freshUser);
+        })
+        .catch(err => {
+          console.error("Silent sync failed, using cached data.", err);
+        });
+    }
+  }, []);
 
   const handleLogout = () => {
     localStorage.removeItem('user');
@@ -13,12 +36,14 @@ const Navbar: React.FC = () => {
     window.location.reload();
   };
 
-  // Logic to show Band Acronym in the corner capsule
   const getAvatarUrl = () => {
-    if (user.profilePicture) return user.profilePicture;
-    
-    // Priority: Band Name initials, then First Name
-    const displayName = user.bandName || user.firstName;
+    if (user?.profilePicture) {
+      if (user.profilePicture.startsWith('/')) {
+        return `${BACKEND_URL}${user.profilePicture}`;
+      }
+      return user.profilePicture;
+    }
+    const displayName = user?.bandName || user?.firstName || 'Artist';
     return `https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&background=8b0000&color=fff`;
   };
 

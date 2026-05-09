@@ -35,8 +35,11 @@ public class SecurityConfig {
                         // Open these doors to everyone for the final submission
                         .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers("/api/rooms/**").permitAll()
-                        .requestMatchers("/api/bookings/**").permitAll() // NEW: Allows booking transactions
+                        .requestMatchers("/api/bookings/**").permitAll()
                         .requestMatchers("/h2-console/**").permitAll()
+
+                        // --- FIXED: Allows Android and React to fetch the images without getting a 403 error ---
+                        .requestMatchers("/uploads/**").permitAll()
 
                         .anyRequest().authenticated()
                 )

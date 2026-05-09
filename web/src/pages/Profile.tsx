@@ -9,7 +9,10 @@ const Profile: React.FC = () => {
   const [lastName, setLastName] = useState('');
   const [bandName, setBandName] = useState('');
   const [picUrl, setPicUrl] = useState(''); 
+  const [selectedFile, setSelectedFile] = useState<File | null>(null); 
   const [loading, setLoading] = useState(true);
+
+  const BACKEND_URL = 'http://localhost:8080';
 
   useEffect(() => {
     const savedUser = localStorage.getItem('user');
@@ -31,12 +34,14 @@ const Profile: React.FC = () => {
         alert("File is too large! Please select an image under 1MB.");
         return;
       }
+      
+      setSelectedFile(file); // Save the physical file for upload
 
       const reader = new FileReader();
       reader.onloadend = () => {
-        setPicUrl(reader.result as string);
+        setPicUrl(reader.result as string); // Show preview locally
       };
-      reader.readAsDataURL(file); // Fixed: Ensures correct Base64 conversion
+      reader.readAsDataURL(file); 
     }
   };
 
@@ -44,14 +49,29 @@ const Profile: React.FC = () => {
     if (!user) return;
     
     try {
-      const response = await api.put(`/auth/profile/${user.id}`, {
+      // 1. Send the text data first
+      const textResponse = await api.put(`/auth/profile/${user.id}`, {
         firstName,
         lastName,
         bandName,
-        profilePicture: picUrl
+        profilePicture: user.profilePicture 
       });
       
-      localStorage.setItem('user', JSON.stringify(response.data));
+      let updatedUser = textResponse.data;
+
+      // 2. If a new photo was picked, upload the physical file
+      if (selectedFile) {
+        const formData = new FormData();
+        formData.append('file', selectedFile);
+
+        const uploadResponse = await api.post(`/auth/${user.id}/upload-photo`, formData, {
+          headers: { 'Content-Type': 'multipart/form-data' }
+        });
+
+        updatedUser.profilePicture = uploadResponse.data;
+      }
+
+      localStorage.setItem('user', JSON.stringify(updatedUser));
       alert("Artist Profile updated successfully!");
       window.location.reload(); 
     } catch (err: any) {
@@ -60,15 +80,13 @@ const Profile: React.FC = () => {
     }
   };
 
-  if (loading) {
-    return <div className="loading-container">Loading your profile...</div>;
-  }
-
-  if (!user) {
-    return <div className="error-container">Please log in to view this page.</div>;
-  }
+  if (loading) return <div className="loading-container">Loading your profile...</div>;
+  if (!user) return <div className="error-container">Please log in to view this page.</div>;
 
   const avatarName = bandName || `${firstName} ${lastName}`;
+  
+  // Smart URL Checker: Appends localhost:8080 if it's a relative path from the DB
+  const displayUrl = picUrl.startsWith('/') ? `${BACKEND_URL}${picUrl}` : picUrl;
 
   return (
     <div className="profile-page">
@@ -78,7 +96,7 @@ const Profile: React.FC = () => {
           <div className="profile-left">
             <div className="profile-img-wrapper">
               <img 
-                src={picUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(avatarName)}&background=8b0000&color=fff&size=256&bold=true`} 
+                src={displayUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(avatarName)}&background=8b0000&color=fff&size=256&bold=true`} 
                 alt="Artist Profile" 
                 className="profile-main-img" 
               />
@@ -88,12 +106,7 @@ const Profile: React.FC = () => {
               <label htmlFor="file-upload" className="custom-file-upload">
                 Change Photo
               </label>
-              <input 
-                id="file-upload" 
-                type="file" 
-                accept="image/*" 
-                onChange={handleFileChange} 
-              />
+              <input id="file-upload" type="file" accept="image/*" onChange={handleFileChange} />
               <p className="helper-text">JPG or PNG. Max 1MB.</p>
             </div>
           </div>
@@ -103,41 +116,23 @@ const Profile: React.FC = () => {
             
             <div className="input-group">
                 <label>Band / Group Name</label>
-                <input 
-                  type="text" 
-                  value={bandName} 
-                  placeholder="e.g. The Increments"
-                  onChange={(e) => setBandName(e.target.value)} 
-                />
+                <input type="text" value={bandName} placeholder="e.g. The Increments" onChange={(e) => setBandName(e.target.value)} />
             </div>
 
             <div className="form-row">
               <div className="input-group">
                 <label>First Name</label>
-                <input 
-                  type="text" 
-                  value={firstName} 
-                  onChange={(e) => setFirstName(e.target.value)} 
-                />
+                <input type="text" value={firstName} onChange={(e) => setFirstName(e.target.value)} />
               </div>
               <div className="input-group">
                 <label>Last Name</label>
-                <input 
-                  type="text" 
-                  value={lastName} 
-                  onChange={(e) => setLastName(e.target.value)} 
-                />
+                <input type="text" value={lastName} onChange={(e) => setLastName(e.target.value)} />
               </div>
             </div>
 
             <div className="input-group">
               <label>Email (Verified)</label>
-              <input 
-                type="text" 
-                value={user.email} 
-                disabled 
-                className="disabled-input" 
-              />
+              <input type="text" value={user.email} disabled className="disabled-input" />
             </div>
             
             <button className="btn-save-profile" onClick={handleUpdate}>
