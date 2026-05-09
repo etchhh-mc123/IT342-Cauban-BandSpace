@@ -1,9 +1,9 @@
-package edu.cit.cauban.bandspace.service;
+package edu.cit.cauban.bandspace.features.auth.service;
 
-import edu.cit.cauban.bandspace.dto.RegisterRequest;
-import edu.cit.cauban.bandspace.model.User;
-import edu.cit.cauban.bandspace.repository.UserRepository;
-import edu.cit.cauban.bandspace.config.SystemSettingsManager;
+import edu.cit.cauban.bandspace.features.auth.config.SystemSettingsManager;
+import edu.cit.cauban.bandspace.features.auth.dto.RegisterRequest;
+import edu.cit.cauban.bandspace.features.auth.model.User;
+import edu.cit.cauban.bandspace.features.auth.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 

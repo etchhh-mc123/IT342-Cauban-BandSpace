@@ -1,4 +1,4 @@
-package edu.cit.cauban.bandspace.config;
+package edu.cit.cauban.bandspace.features.auth.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -25,20 +25,17 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
-                // Disable CSRF for development to allow POST requests like /register and /bookings
                 .csrf(csrf -> csrf.disable())
 
-                // Configure CORS to allow React (port 3000) to talk to Spring Boot (port 8080)
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
 
                 .authorizeHttpRequests(auth -> auth
-                        // Open these doors to everyone for the final submission
+
                         .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers("/api/rooms/**").permitAll()
                         .requestMatchers("/api/bookings/**").permitAll()
                         .requestMatchers("/h2-console/**").permitAll()
 
-                        // --- FIXED: Allows Android and React to fetch the images without getting a 403 error ---
                         .requestMatchers("/uploads/**").permitAll()
 
                         .anyRequest().authenticated()

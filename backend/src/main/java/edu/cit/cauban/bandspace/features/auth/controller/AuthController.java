@@ -1,9 +1,9 @@
-package edu.cit.cauban.bandspace.controller;
+package edu.cit.cauban.bandspace.features.auth.controller;
 
-import edu.cit.cauban.bandspace.dto.LoginRequest;
-import edu.cit.cauban.bandspace.dto.RegisterRequest;
-import edu.cit.cauban.bandspace.model.User;
-import edu.cit.cauban.bandspace.service.UserService;
+import edu.cit.cauban.bandspace.features.auth.dto.LoginRequest;
+import edu.cit.cauban.bandspace.features.auth.dto.RegisterRequest;
+import edu.cit.cauban.bandspace.features.auth.model.User;
+import edu.cit.cauban.bandspace.features.auth.service.UserService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;

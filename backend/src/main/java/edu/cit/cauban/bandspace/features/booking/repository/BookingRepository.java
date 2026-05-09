@@ -1,6 +1,6 @@
-package edu.cit.cauban.bandspace.repository;
+package edu.cit.cauban.bandspace.features.booking.repository;
 
-import edu.cit.cauban.bandspace.model.Booking;
+import edu.cit.cauban.bandspace.features.booking.model.Booking;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 import java.time.LocalDate;

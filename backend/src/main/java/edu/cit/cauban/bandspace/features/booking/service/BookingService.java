@@ -1,9 +1,9 @@
-package edu.cit.cauban.bandspace.service;
+package edu.cit.cauban.bandspace.features.booking.service;
 
-import edu.cit.cauban.bandspace.model.Booking;
-import edu.cit.cauban.bandspace.model.Room;
-import edu.cit.cauban.bandspace.repository.BookingRepository;
-import edu.cit.cauban.bandspace.repository.RoomRepository;
+import edu.cit.cauban.bandspace.features.booking.model.Booking;
+import edu.cit.cauban.bandspace.features.booking.repository.BookingRepository;
+import edu.cit.cauban.bandspace.features.studios.model.Room;
+import edu.cit.cauban.bandspace.features.studios.repository.RoomRepository;
 import org.springframework.stereotype.Service;
 import java.util.List;
 

@@ -1,4 +1,4 @@
-package edu.cit.cauban.bandspace.dto;
+package edu.cit.cauban.bandspace.features.auth.dto;
 
 public class LoginRequest {
     private String email;

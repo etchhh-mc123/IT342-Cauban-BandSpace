@@ -1,4 +1,4 @@
-package edu.cit.cauban.bandspace.dto;
+package edu.cit.cauban.bandspace.features.auth.dto;
 
 public class RegisterRequest {
     private String firstName;

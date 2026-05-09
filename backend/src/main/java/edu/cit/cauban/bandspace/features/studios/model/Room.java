@@ -1,4 +1,4 @@
-package edu.cit.cauban.bandspace.model;
+package edu.cit.cauban.bandspace.features.studios.model;
 
 import jakarta.persistence.*;
 

@@ -1,4 +1,4 @@
-package edu.cit.cauban.bandspace.model;
+package edu.cit.cauban.bandspace.features.auth.model;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
@@ -55,4 +55,5 @@ public class User {
     public void setProfilePicture(String profilePicture) { this.profilePicture = profilePicture; }
     public String getRole() { return role; }
     public void setRole(String role) { this.role = role; }
+    public java.time.LocalDateTime getCreatedAt() { return createdAt; }
 }

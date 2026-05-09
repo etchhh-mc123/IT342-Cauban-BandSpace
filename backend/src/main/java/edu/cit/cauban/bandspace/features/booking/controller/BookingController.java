@@ -1,8 +1,8 @@
-package edu.cit.cauban.bandspace.controller;
+package edu.cit.cauban.bandspace.features.booking.controller;
 
-import edu.cit.cauban.bandspace.model.Booking;
-import edu.cit.cauban.bandspace.model.Room;
-import edu.cit.cauban.bandspace.service.BookingService;
+import edu.cit.cauban.bandspace.features.booking.model.Booking;
+import edu.cit.cauban.bandspace.features.booking.service.BookingService;
+import edu.cit.cauban.bandspace.features.studios.model.Room;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 

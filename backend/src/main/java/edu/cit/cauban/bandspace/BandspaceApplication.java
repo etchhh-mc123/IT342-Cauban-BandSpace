@@ -1,7 +1,7 @@
 package edu.cit.cauban.bandspace;
 
-import edu.cit.cauban.bandspace.model.Room;
-import edu.cit.cauban.bandspace.repository.RoomRepository;
+import edu.cit.cauban.bandspace.features.studios.model.Room;
+import edu.cit.cauban.bandspace.features.studios.repository.RoomRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

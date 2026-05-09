@@ -1,5 +1,7 @@
-package edu.cit.cauban.bandspace.model;
+package edu.cit.cauban.bandspace.features.booking.model;
 
+import edu.cit.cauban.bandspace.features.auth.model.User;
+import edu.cit.cauban.bandspace.features.studios.model.Room;
 import jakarta.persistence.*;
 import java.time.LocalDate;
 import java.time.LocalTime;
