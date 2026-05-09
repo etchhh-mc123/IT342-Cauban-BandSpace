@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="#FFFFFF">
+
+    <TextView
+        android:id="@+id/tvBookingHeader"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Finalize Booking"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="#800000" />
+
+    <TextView
+        android:id="@+id/tvTargetStudio"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Studio Name"
+        android:textSize="18sp"
+        android:layout_marginTop="8dp" />
+
+    <EditText
+        android:id="@+id/etBookingDate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Date (YYYY-MM-DD)"
+        android:layout_marginTop="32dp"
+        android:inputType="date" />
+
+    <EditText
+        android:id="@+id/etStartTime"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Start Time (HH:mm)"
+        android:layout_marginTop="16dp"
+        android:inputType="time" />
+
+    <EditText
+        android:id="@+id/etDuration"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Duration (Hours)"
+        android:layout_marginTop="16dp"
+        android:inputType="number" />
+
+    <Button
+        android:id="@+id/btnConfirmBooking"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Confirm Reservation"
+        android:backgroundTint="#800000"
+        android:textColor="#FFFFFF"
+        android:layout_marginTop="40dp" />
+
+</LinearLayout>
