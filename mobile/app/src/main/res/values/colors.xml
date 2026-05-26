@@ -2,4 +2,24 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <color name="bg_deep">#FF0D0D0D</color>
+    <color name="bg_surface">#FF111111</color>
+    <color name="bg_card">#FF161616</color>
+
+    <color name="accent_primary">#FF8B0000</color>
+    <color name="accent_light">#FFC0392B</color>
+    <color name="accent_glow">#338B0000</color>
+
+    <color name="text_primary">#FFFFFFFF</color>
+    <color name="text_muted">#80FFFFFF</color>
+    <color name="text_faint">#33FFFFFF</color>
+
+    <color name="input_bg">#FF1A1A1A</color>
+    <color name="border_subtle">#14FFFFFF</color>
+    <color name="border_accent">#598B0000</color>
+
+    <color name="status_confirmed">#FF4ADE80</color>
+    <color name="status_pending">#FFFBBF24</color>
+    <color name="status_cancelled">#66FFFFFF</color>
 </resources>

@@ -1,0 +1,596 @@
+/* ═══════════════════════════════════════════════
+   AdminRoomManager.css — Room CRUD Panel Styles
+═══════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+.room-manager {
+    font-family: 'Inter', sans-serif;
+    color: #e8e8e8;
+}
+
+/* ─── Header ─────────────────────────────────── */
+.rm-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.rm-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 4px;
+}
+
+.rm-subtitle {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+}
+
+.rm-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.rm-sort-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 6px 14px;
+    border-radius: 10px;
+}
+
+.rm-sort-group label {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.rm-sort-group select {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 13px;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    cursor: pointer;
+}
+
+.rm-sort-group select option {
+    background: #141414;
+    color: #fff;
+}
+
+.rm-add-btn {
+    background: linear-gradient(135deg, #8b0000, #c0392b);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: all 0.25s;
+    box-shadow: 0 4px 16px rgba(139, 0, 0, 0.3);
+    white-space: nowrap;
+}
+
+.rm-add-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(139, 0, 0, 0.5);
+}
+
+/* ─── Table ──────────────────────────────────── */
+.rm-loading {
+    text-align: center;
+    padding: 40px;
+    color: rgba(255,255,255,0.35);
+    font-size: 14px;
+}
+
+.rm-table-wrapper {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.rm-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.rm-table thead tr {
+    background: rgba(139, 0, 0, 0.15);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.rm-table thead th {
+    padding: 14px 16px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.45);
+    text-align: left;
+}
+
+.rm-table tbody tr {
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    transition: background 0.15s;
+}
+
+.rm-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.rm-table tbody tr:hover {
+    background: rgba(255,255,255,0.03);
+}
+
+.rm-table tbody tr.maintenance-row {
+    background: rgba(74, 0, 0, 0.15);
+}
+
+.rm-table tbody td {
+    padding: 14px 16px;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.td-center {
+    text-align: center;
+}
+
+.td-price {
+    font-weight: 600;
+    color: #ff8080;
+}
+
+.rm-room-name {
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 3px;
+}
+
+.rm-room-desc {
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.rm-gear-list {
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ─── Status Badge ───────────────────────────── */
+.rm-status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.rm-status-badge.available {
+    background: rgba(16, 185, 129, 0.12);
+    color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.rm-status-badge.maintenance {
+    background: rgba(139, 0, 0, 0.2);
+    color: #ff8080;
+    border: 1px solid rgba(139, 0, 0, 0.35);
+}
+
+/* ─── Action Buttons ─────────────────────────── */
+.rm-action-btns {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: center;
+}
+
+.rm-order-btns, .rm-edit-btns {
+    display: flex;
+    gap: 6px;
+}
+
+.rm-order-btns {
+    border-right: 1px solid rgba(255,255,255,0.1);
+    padding-right: 16px;
+}
+
+.rm-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.05);
+    font-size: 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.rm-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.rm-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.rm-btn-order:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.rm-btn-edit:hover {
+    background: rgba(59, 130, 246, 0.2);
+    border-color: rgba(59, 130, 246, 0.4);
+}
+
+.rm-btn-maintenance:hover {
+    background: rgba(234, 179, 8, 0.15);
+    border-color: rgba(234, 179, 8, 0.35);
+}
+
+.rm-btn-restore:hover {
+    background: rgba(16, 185, 129, 0.15);
+    border-color: rgba(16, 185, 129, 0.35);
+}
+
+.rm-btn-delete:hover {
+    background: rgba(239, 68, 68, 0.15);
+    border-color: rgba(239, 68, 68, 0.35);
+}
+
+/* ─── Empty State ────────────────────────────── */
+.rm-empty {
+    text-align: center;
+    padding: 40px;
+    color: rgba(255,255,255,0.2);
+    font-size: 13px;
+    font-style: italic;
+}
+
+/* ─── Modal Overlay ──────────────────────────── */
+.rm-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(4px);
+    z-index: 1500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: overlayFade 0.2s ease;
+}
+
+@keyframes overlayFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ─── Add/Edit Modal ─────────────────────────── */
+.rm-modal {
+    background: #141414;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 18px;
+    padding: 32px;
+    width: 100%;
+    max-width: 560px;
+    position: relative;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.7);
+    animation: modalPop 0.25s cubic-bezier(0.34,1.56,0.64,1);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+@keyframes modalPop {
+    from { opacity: 0; transform: scale(0.92) translateY(12px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.rm-modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: rgba(255,255,255,0.07);
+    border: none;
+    color: rgba(255,255,255,0.5);
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.rm-modal-close:hover {
+    background: rgba(255,255,255,0.12);
+    color: #ffffff;
+}
+
+.rm-modal-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 24px;
+}
+
+/* ─── Form ───────────────────────────────────── */
+.rm-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.rm-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.rm-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.rm-field.full-width {
+    grid-column: 1 / -1;
+}
+
+.rm-field label {
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.45);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.rm-field input,
+.rm-field textarea,
+.rm-field select {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 9px;
+    padding: 11px 14px;
+    font-size: 14px;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    resize: vertical;
+}
+
+.rm-field input:focus,
+.rm-field textarea:focus,
+.rm-field select:focus {
+    border-color: #8b0000;
+    box-shadow: 0 0 0 3px rgba(139,0,0,0.2);
+}
+
+.rm-field input::placeholder,
+.rm-field textarea::placeholder {
+    color: rgba(255,255,255,0.2);
+}
+
+.rm-field select option {
+    background: #1a1a1a;
+    color: #ffffff;
+}
+
+/* ─── Form Actions ───────────────────────────── */
+.rm-form-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    padding-top: 4px;
+}
+
+.rm-cancel-btn {
+    padding: 11px 22px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 9px;
+    color: rgba(255,255,255,0.6);
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.rm-cancel-btn:hover {
+    background: rgba(255,255,255,0.1);
+    color: #ffffff;
+}
+
+.rm-save-btn {
+    padding: 11px 28px;
+    background: linear-gradient(135deg, #8b0000, #c0392b);
+    border: none;
+    border-radius: 9px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: all 0.25s;
+    box-shadow: 0 4px 14px rgba(139,0,0,0.35);
+}
+
+.rm-save-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(139,0,0,0.5);
+}
+
+.rm-save-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ─── Delete Confirmation Modal ──────────────── */
+.rm-delete-modal {
+    background: #141414;
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    border-radius: 18px;
+    padding: 36px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.7);
+    animation: modalPop 0.25s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+.delete-icon {
+    font-size: 44px;
+    margin-bottom: 16px;
+}
+
+.rm-delete-modal h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.rm-delete-modal p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+.delete-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.rm-delete-confirm-btn {
+    padding: 11px 24px;
+    background: rgba(220, 38, 38, 0.15);
+    border: 1px solid rgba(220, 38, 38, 0.4);
+    border-radius: 9px;
+    color: #f87171;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.rm-delete-confirm-btn:hover:not(:disabled) {
+    background: rgba(220, 38, 38, 0.3);
+    color: #ffffff;
+}
+
+.rm-delete-confirm-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ─── Scrollbar ──────────────────────────────── */
+.rm-modal::-webkit-scrollbar {
+    width: 4px;
+}
+.rm-modal::-webkit-scrollbar-thumb {
+    background: rgba(139,0,0,0.4);
+    border-radius: 4px;
+}
+
+/* ─── Responsive ─────────────────────────────── */
+@media (max-width: 640px) {
+    .rm-form-grid {
+        grid-template-columns: 1fr;
+    }
+    .rm-table thead th:nth-child(4) { display: none; }
+    .rm-table tbody td:nth-child(4) { display: none; }
+}
+
+/* ─── Image Upload Area ──────────────────────── */
+.rm-image-upload-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: rgba(255,255,255,0.02);
+    border: 1.5px dashed rgba(255,255,255,0.12);
+    border-radius: 12px;
+}
+
+.rm-image-preview {
+    width: 100%;
+    max-height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.rm-image-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 20px 0;
+    color: rgba(255,255,255,0.3);
+}
+
+.rm-image-placeholder span {
+    font-size: 32px;
+}
+
+.rm-image-placeholder p {
+    font-size: 13px;
+    margin: 0;
+}
+
+.rm-upload-btn {
+    display: inline-block;
+    padding: 8px 20px;
+    background: rgba(139,0,0,0.25);
+    border: 1px solid rgba(139,0,0,0.5);
+    border-radius: 8px;
+    color: #f87171;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Inter', sans-serif;
+}
+
+.rm-upload-btn:hover {
+    background: rgba(139,0,0,0.4);
+    border-color: #8b0000;
+    color: #ffffff;
+}

@@ -2,12 +2,16 @@ package edu.cit.cauban.bandspace
 
 import android.net.Uri
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
 import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import com.bumptech.glide.Glide
+import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputEditText
 import edu.cit.cauban.bandspace.api.RetrofitClient
 import edu.cit.cauban.bandspace.model.User
@@ -21,9 +25,6 @@ class ProfileActivity : AppCompatActivity() {
 
     private lateinit var sessionManager: SessionManager
     private var ivProfile: ImageView? = null
-
-    // Emulator IP
-    private val EMULATOR_BASE_URL = "http://10.0.2.2:8080"
 
     private val pickImageContract = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
         uri?.let {
@@ -51,19 +52,81 @@ class ProfileActivity : AppCompatActivity() {
         val btnChangePhoto = findViewById<Button>(R.id.btnChangePhoto)
         val btnSaveProfile = findViewById<Button>(R.id.btnSaveProfile)
 
+        // Verification banner views
+        val cardVerifyBanner = findViewById<LinearLayout>(R.id.cardVerifyBanner)
+        val tvVerifyIcon = findViewById<TextView>(R.id.tvVerifyIcon)
+        val tvVerifyTitle = findViewById<TextView>(R.id.tvVerifyTitle)
+        val tvVerifySub = findViewById<TextView>(R.id.tvVerifySub)
+        val btnSendVerification = findViewById<MaterialButton>(R.id.btnSendVerification)
+
         etBandName?.setText(sessionManager.getBandName())
         etFirstName?.setText(sessionManager.getFirstName())
         etLastName?.setText(sessionManager.getLastName())
         etEmail?.setText(sessionManager.getEmail())
 
+        // Fetch fresh user data from backend to get latest verified status
+        val userId = sessionManager.getUserId()
+        RetrofitClient.instance.getUserById(userId).enqueue(object : Callback<User> {
+            override fun onResponse(call: Call<User>, response: Response<User>) {
+                if (response.isSuccessful && response.body() != null) {
+                    val freshUser = response.body()!!
+                    val isVerified = freshUser.verified == true
+
+                    if (isVerified) {
+                        // Show green "Account Verified" state
+                        cardVerifyBanner.setBackgroundResource(R.drawable.bg_verified_banner)
+                        tvVerifyIcon.text = "✅"
+                        tvVerifyTitle.text = "Account Verified"
+                        tvVerifyTitle.setTextColor(0xFF00C864.toInt())
+                        tvVerifySub.text = "Your email address has been confirmed."
+                        btnSendVerification.visibility = View.GONE
+                    } else {
+                        // Show orange "Not Verified" state — already set via XML drawable
+                        btnSendVerification.visibility = View.VISIBLE
+                    }
+                }
+            }
+            override fun onFailure(call: Call<User>, t: Throwable) {
+                // Silently fail — user just keeps seeing cached data
+            }
+        })
+
+        // Send Verification Email button
+        btnSendVerification?.setOnClickListener {
+            btnSendVerification.isEnabled = false
+            btnSendVerification.text = "⏳  Sending..."
+            val body = mapOf("userId" to userId)
+            RetrofitClient.instance.resendVerification(body).enqueue(object : Callback<okhttp3.ResponseBody> {
+                override fun onResponse(call: Call<okhttp3.ResponseBody>, response: Response<okhttp3.ResponseBody>) {
+                    if (response.isSuccessful) {
+                        btnSendVerification.text = "✅  Email Sent! Check your inbox"
+                        Toast.makeText(
+                            this@ProfileActivity,
+                            "Verification email sent to ${sessionManager.getEmail()}",
+                            Toast.LENGTH_LONG
+                        ).show()
+                    } else {
+                        btnSendVerification.isEnabled = true
+                        btnSendVerification.text = "📧  Send Verification Email"
+                        Toast.makeText(this@ProfileActivity, "Failed to send email.", Toast.LENGTH_SHORT).show()
+                    }
+                }
+                override fun onFailure(call: Call<okhttp3.ResponseBody>, t: Throwable) {
+                    btnSendVerification.isEnabled = true
+                    btnSendVerification.text = "📧  Send Verification Email"
+                    Toast.makeText(this@ProfileActivity, "Network error.", Toast.LENGTH_SHORT).show()
+                }
+            })
+        }
+
         // Smart URL checking for current profile picture
         val rawProfilePic = sessionManager.getProfilePic()
         val displayUrl = if (rawProfilePic != null && rawProfilePic.startsWith("http")) {
             rawProfilePic
-        } else if (rawProfilePic != null && rawProfilePic.startsWith("/")) {
-            EMULATOR_BASE_URL + rawProfilePic
+        } else if (rawProfilePic != null && rawProfilePic.isNotBlank()) {
+            RetrofitClient.UPLOAD_URL + rawProfilePic.removePrefix("/").removePrefix("uploads/")
         } else {
-            rawProfilePic
+            null
         }
 
         ivProfile?.let { imageView ->
@@ -129,10 +192,10 @@ class ProfileActivity : AppCompatActivity() {
 
                     val safeDisplayUrl = if (newPhotoUrl != null && newPhotoUrl.startsWith("http")) {
                         newPhotoUrl
-                    } else if (newPhotoUrl != null && newPhotoUrl.startsWith("/")) {
-                        EMULATOR_BASE_URL + newPhotoUrl
+                    } else if (newPhotoUrl != null && newPhotoUrl.isNotBlank()) {
+                        RetrofitClient.UPLOAD_URL + newPhotoUrl.removePrefix("/").removePrefix("uploads/")
                     } else {
-                        newPhotoUrl
+                        null
                     }
 
                     ivProfile?.let { imageView ->
@@ -165,7 +228,7 @@ class ProfileActivity : AppCompatActivity() {
     private fun getFileFromUri(uri: Uri): File? {
         val inputStream = contentResolver.openInputStream(uri) ?: return null
         val tempFile = File.createTempFile("profile_pic", ".jpg", cacheDir)
-        tempFile.outputStream().use { outputStream ->inputStream.copyTo(outputStream)}
+        tempFile.outputStream().use { outputStream -> inputStream.copyTo(outputStream) }
         return tempFile
     }
 }

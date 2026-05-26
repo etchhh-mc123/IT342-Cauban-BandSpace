@@ -1,0 +1,118 @@
+/* ═══════════════════════════════════════════════
+   Bookings.css — BandSpace My Bookings (Dark)
+═══════════════════════════════════════════════ */
+
+.bookings-page {
+  min-height: 100vh;
+  background-color: #0d0d0d;
+}
+
+/* ─── Header ─────────────────────────────────── */
+.bookings-header {
+  padding: 2.5rem 10% 1.5rem 10%;
+}
+
+.bookings-header h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.3px;
+  margin-bottom: 4px;
+}
+
+.bookings-header p {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* ─── Container ──────────────────────────────── */
+.bookings-container {
+  padding: 0 10% 5rem 10%;
+}
+
+/* ─── Table ──────────────────────────────────── */
+.bookings-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #111111;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.4);
+}
+
+.bookings-table th {
+  background: rgba(139, 0, 0, 0.35);
+  color: rgba(255, 255, 255, 0.8);
+  text-align: left;
+  padding: 1rem 1.2rem;
+  font-weight: 600;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  border-bottom: 1px solid rgba(139, 0, 0, 0.3);
+}
+
+.bookings-table td {
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.9rem;
+}
+
+.bookings-table tr:last-child td {
+  border-bottom: none;
+}
+
+.bookings-table tr:hover td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.font-bold {
+  font-weight: 700;
+  color: #ffffff !important;
+}
+
+/* ─── Status Pills ───────────────────────────── */
+.status-pill {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: inline-block;
+}
+
+.status-pill.confirmed {
+  background: rgba(34, 197, 94, 0.12);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.25);
+}
+
+.status-pill.pending {
+  background: rgba(251, 191, 36, 0.12);
+  color: #fbbf24;
+  border: 1px solid rgba(251, 191, 36, 0.25);
+}
+
+.status-pill.cancelled {
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ─── Empty State ────────────────────────────── */
+.empty-state {
+  text-align: center;
+  padding: 5rem 2rem;
+  background: #111111;
+  border-radius: 14px;
+  border: 2px dashed rgba(139, 0, 0, 0.25);
+}
+
+.empty-state p {
+  margin-bottom: 2rem;
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.35);
+}

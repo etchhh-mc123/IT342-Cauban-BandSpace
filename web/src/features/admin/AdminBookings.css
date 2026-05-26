@@ -1,0 +1,524 @@
+/* ═══════════════════════════════════════════════════
+   AdminBookings.css — Booking Approval Inbox Styles
+═══════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ─── Layout ───────────────────────────────────── */
+.ab-container {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 0;
+    height: 100%;
+    min-height: 600px;
+    font-family: 'Inter', sans-serif;
+    color: #e8e8e8;
+    position: relative;
+}
+
+/* ─── Toast ────────────────────────────────────── */
+.ab-toast {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 9999;
+    animation: toastSlide 0.3s ease, toastFade 0.4s ease 3.1s forwards;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    max-width: 480px;
+    text-align: center;
+}
+
+.ab-toast.success {
+    background: linear-gradient(135deg, #065f46, #10b981);
+    color: #ffffff;
+    border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+.ab-toast.error {
+    background: linear-gradient(135deg, #7f1d1d, #dc2626);
+    color: #ffffff;
+    border: 1px solid rgba(220, 38, 38, 0.4);
+}
+
+@keyframes toastSlide {
+    from { opacity: 0; transform: translateX(-50%) translateY(-12px); }
+    to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+@keyframes toastFade {
+    to { opacity: 0; }
+}
+
+/* ─── Left Pane (List) ─────────────────────────── */
+.ab-list-pane {
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid rgba(255, 255, 255, 0.07);
+    background: rgba(255, 255, 255, 0.015);
+    overflow: hidden;
+}
+
+.ab-list-header {
+    padding: 20px 20px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.ab-list-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 3px;
+}
+
+.ab-list-sub {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.35);
+    margin: 0;
+}
+
+/* ─── Filter Tabs ──────────────────────────────── */
+.ab-filter-tabs {
+    display: flex;
+    gap: 4px;
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    flex-wrap: wrap;
+}
+
+.ab-filter-tab {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 11px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+}
+
+.ab-filter-tab:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.ab-filter-tab.active {
+    background: rgba(139, 0, 0, 0.2);
+    border-color: rgba(139, 0, 0, 0.5);
+    color: #ff8080;
+}
+
+/* Pending badge */
+.ab-badge {
+    background: #dc2626;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 999px;
+    min-width: 18px;
+    height: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 5px;
+    animation: pulseBadge 2s ease infinite;
+}
+
+@keyframes pulseBadge {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.4); }
+    50% { box-shadow: 0 0 0 4px rgba(220, 38, 38, 0); }
+}
+
+/* ─── Booking List ─────────────────────────────── */
+.ab-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px;
+}
+
+.ab-list::-webkit-scrollbar { width: 4px; }
+.ab-list::-webkit-scrollbar-thumb {
+    background: rgba(139, 0, 0, 0.35);
+    border-radius: 4px;
+}
+
+.ab-empty {
+    padding: 40px 20px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.2);
+    font-size: 13px;
+    font-style: italic;
+}
+
+.ab-list-item {
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+    transition: all 0.18s;
+}
+
+.ab-list-item:hover {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.ab-list-item.active {
+    background: rgba(139, 0, 0, 0.12);
+    border-color: rgba(139, 0, 0, 0.4);
+}
+
+.ab-list-item.pending-item {
+    border-left: 3px solid #f59e0b;
+}
+
+.ab-item-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    gap: 8px;
+}
+
+.ab-item-room {
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.ab-item-user {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.55);
+    margin-bottom: 4px;
+}
+
+.ab-item-meta {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.35);
+}
+
+/* ─── Status Pills ─────────────────────────────── */
+.ab-status-pill {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+}
+
+.status-pending {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.status-confirmed {
+    background: rgba(16, 185, 129, 0.12);
+    color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.status-declined {
+    background: rgba(220, 38, 38, 0.12);
+    color: #f87171;
+    border: 1px solid rgba(220, 38, 38, 0.3);
+}
+
+.status-cancelled {
+    background: rgba(100, 100, 100, 0.12);
+    color: rgba(255, 255, 255, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ─── Right Pane (Detail) ──────────────────────── */
+.ab-detail-pane {
+    overflow-y: auto;
+    padding: 28px;
+}
+
+.ab-detail-pane::-webkit-scrollbar { width: 4px; }
+.ab-detail-pane::-webkit-scrollbar-thumb {
+    background: rgba(139, 0, 0, 0.35);
+    border-radius: 4px;
+}
+
+.ab-detail-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-height: 300px;
+    color: rgba(255, 255, 255, 0.25);
+    text-align: center;
+    gap: 12px;
+}
+
+.ab-detail-empty-icon {
+    font-size: 52px;
+    filter: grayscale(0.5);
+}
+
+.ab-detail-empty p {
+    font-size: 14px;
+    max-width: 240px;
+    line-height: 1.6;
+}
+
+/* ─── Booking Detail ───────────────────────────── */
+.ab-detail {
+    max-width: 540px;
+}
+
+.ab-detail-banner {
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    letter-spacing: 0.4px;
+}
+
+.ab-detail-room {
+    font-size: 24px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 24px;
+}
+
+.ab-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.ab-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    padding: 12px 14px;
+}
+
+.ab-detail-label {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.4);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+.ab-detail-val {
+    font-size: 15px;
+    font-weight: 500;
+    color: #ffffff;
+    word-break: break-word;
+}
+
+.ab-total {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fbbf24;
+}
+
+/* ─── Admin Actions ────────────────────────────── */
+.ab-actions {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.ab-actions-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.35);
+    margin: 0 0 14px;
+}
+
+.ab-action-btns {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.ab-btn-confirm {
+    flex: 1;
+    padding: 13px 20px;
+    background: linear-gradient(135deg, #065f46, #10b981);
+    border: none;
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: all 0.25s;
+    box-shadow: 0 4px 16px rgba(16, 185, 129, 0.25);
+}
+
+.ab-btn-confirm:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4);
+}
+
+.ab-btn-decline-trigger {
+    padding: 13px 20px;
+    background: rgba(220, 38, 38, 0.1);
+    border: 1px solid rgba(220, 38, 38, 0.3);
+    border-radius: 10px;
+    color: #f87171;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.ab-btn-decline-trigger:hover:not(:disabled) {
+    background: rgba(220, 38, 38, 0.18);
+}
+
+.ab-reason-block {
+    margin-bottom: 14px;
+}
+
+.ab-reason-block label {
+    display: block;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.ab-reason-input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(220, 38, 38, 0.35);
+    border-radius: 9px;
+    padding: 11px 14px;
+    font-size: 13px;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s;
+    box-sizing: border-box;
+}
+
+.ab-reason-input:focus {
+    border-color: rgba(220, 38, 38, 0.6);
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+}
+
+.ab-reason-input::placeholder { color: rgba(255, 255, 255, 0.2); }
+
+.ab-decline-row {
+    display: flex;
+    gap: 8px;
+    flex: 1;
+}
+
+.ab-btn-decline {
+    flex: 1;
+    padding: 13px 20px;
+    background: linear-gradient(135deg, #7f1d1d, #dc2626);
+    border: none;
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: all 0.25s;
+    box-shadow: 0 4px 16px rgba(220, 38, 38, 0.25);
+}
+
+.ab-btn-decline:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(220, 38, 38, 0.4);
+}
+
+.ab-btn-cancel-decline {
+    padding: 13px 16px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 13px;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.ab-btn-cancel-decline:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+.ab-btn-confirm:disabled,
+.ab-btn-decline:disabled,
+.ab-btn-decline-trigger:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.ab-notify-note {
+    margin: 14px 0 0;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.3);
+    text-align: center;
+}
+
+.ab-already-resolved {
+    margin-top: 20px;
+    padding: 14px 18px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.35);
+    text-align: center;
+    font-style: italic;
+}
+
+/* ─── Responsive ───────────────────────────────── */
+@media (max-width: 768px) {
+    .ab-container {
+        grid-template-columns: 1fr;
+    }
+
+    .ab-list-pane {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .ab-detail-pane {
+        padding: 18px;
+    }
+
+    .ab-detail-grid {
+        grid-template-columns: 1fr;
+    }
+}

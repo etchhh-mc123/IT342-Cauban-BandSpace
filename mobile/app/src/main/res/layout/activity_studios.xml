@@ -4,34 +4,40 @@
     android:id="@+id/drawer_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F5F5">
+    android:background="@color/bg_deep">
 
-    <!-- Main Content Area -->
+    <!-- Main Content -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical">
 
-        <!-- This provides the "sandwich tab" -->
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/toolbar"
+            style="@style/DarkToolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="#FFFFFF"
             app:title="Rehearsal Studios"
-            app:titleTextColor="#800000" />
+            app:titleTextColor="@color/text_primary" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/border_subtle" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:orientation="vertical"
+            android:background="@color/bg_deep"
             android:padding="16dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Browse available rooms and check their equipment."
-                android:textColor="#666666"
+                android:textColor="@color/text_muted"
+                android:textSize="13sp"
                 android:layout_marginBottom="16dp" />
 
             <androidx.recyclerview.widget.RecyclerView
@@ -41,13 +47,16 @@
         </LinearLayout>
     </LinearLayout>
 
-    <!-- The Sidebar Drawer[cite: 10] -->
+    <!-- Sidebar Drawer -->
     <com.google.android.material.navigation.NavigationView
         android:id="@+id/nav_view"
         android:layout_width="wrap_content"
         android:layout_height="match_parent"
         android:layout_gravity="start"
+        android:background="@color/bg_surface"
         app:headerLayout="@layout/nav_header"
-        app:menu="@menu/drawer_menu" />
+        app:menu="@menu/drawer_menu"
+        app:itemTextColor="@color/text_muted"
+        app:itemIconTint="@color/accent_primary" />
 
 </androidx.drawerlayout.widget.DrawerLayout>

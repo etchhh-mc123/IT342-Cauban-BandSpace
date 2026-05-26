@@ -1,23 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="8dp"
+    android:layout_marginHorizontal="16dp"
+    android:layout_marginVertical="8dp"
+    app:cardBackgroundColor="@color/bg_card"
     app:cardCornerRadius="12dp"
-    app:cardElevation="4dp">
+    app:cardElevation="0dp"
+    app:strokeColor="@color/border_subtle"
+    app:strokeWidth="1dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <ImageView
+        <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="160dp"
-            android:scaleType="centerCrop"
-            android:src="@android:drawable/ic_menu_gallery"
-            android:background="#EEEEEE" />
+            android:background="@color/bg_deep">
+            <ImageView
+                android:id="@+id/ivStudioImage"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@android:drawable/ic_menu_gallery" />
+        </FrameLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -27,59 +36,79 @@
 
             <RelativeLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp">
+
                 <TextView
                     android:id="@+id/tvStudioName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textSize="20sp"
+                    android:layout_centerVertical="true"
+                    android:text="Studio A"
+                    android:textSize="17sp"
                     android:textStyle="bold"
-                    android:textColor="#000000" />
-                <TextView
-                    android:id="@+id/tvStudioPrice"
+                    android:textColor="@color/text_primary" />
+
+                <com.google.android.material.card.MaterialCardView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignParentEnd="true"
-                    android:background="#FFF8E1"
-                    android:padding="4dp"
-                    android:textColor="#800000"
-                    android:textStyle="bold"
-                    android:textSize="12sp" />
+                    android:layout_centerVertical="true"
+                    app:cardBackgroundColor="#2A0808"
+                    app:strokeColor="@color/accent_primary"
+                    app:strokeWidth="1dp"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="0dp">
+
+                    <TextView
+                        android:id="@+id/tvStudioPrice"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="4dp"
+                        android:text="₱150/hr"
+                        android:textColor="@color/accent_light"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </com.google.android.material.card.MaterialCardView>
             </RelativeLayout>
 
             <TextView
                 android:id="@+id/tvStudioDescription"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="#666666"
-                android:textSize="14sp"
-                android:layout_marginTop="8dp" />
+                android:textColor="@color/text_muted"
+                android:textSize="13sp"
+                android:lineSpacingMultiplier="1.3"
+                android:layout_marginBottom="12dp" />
 
-            <!-- Using Bolding for Labels just like the web ver -->
             <TextView
                 android:id="@+id/tvStudioCapacity"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="#333333"
-                android:textSize="13sp"
-                android:layout_marginTop="12dp" />
+                android:textColor="@color/text_muted"
+                android:textSize="12sp"
+                android:layout_marginBottom="2dp" />
 
             <TextView
                 android:id="@+id/tvStudioGear"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="#333333"
-                android:textSize="13sp"
-                android:layout_marginTop="2dp" />
+                android:textColor="@color/text_muted"
+                android:textSize="12sp"
+                android:layout_marginBottom="16dp" />
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnViewBook"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="48dp"
                 android:text="View &amp; Book"
-                android:backgroundTint="#800000"
-                android:textColor="#FFFFFF"
-                android:layout_marginTop="16dp" />
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                android:textSize="14sp"
+                app:backgroundTint="@color/accent_primary"
+                app:cornerRadius="8dp"
+                app:elevation="0dp" />
         </LinearLayout>
     </LinearLayout>
-</androidx.cardview.widget.CardView>
+</com.google.android.material.card.MaterialCardView>

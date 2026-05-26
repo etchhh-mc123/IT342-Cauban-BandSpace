@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <!-- Dark green-tinted background -->
+    <solid android:color="#1200C864" />
+
+    <!-- Green border -->
+    <stroke
+        android:width="1dp"
+        android:color="#4400C864" />
+
+    <!-- Rounded corners -->
+    <corners android:radius="10dp" />
+
+</shape>
