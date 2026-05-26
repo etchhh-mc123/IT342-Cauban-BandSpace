@@ -31,7 +31,7 @@ public class Booking {
     private int durationHours;
 
     @Column(nullable = false)
-    private String status = "CONFIRMED"; // Default status as per SDD [cite: 193]
+    private String status = "PENDING"; // Starts as PENDING until admin approves
 
     public Booking() {}
 

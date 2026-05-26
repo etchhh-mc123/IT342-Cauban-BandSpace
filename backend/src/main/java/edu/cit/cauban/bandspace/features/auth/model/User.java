@@ -33,6 +33,9 @@ public class User {
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
 
+    @Column(name = "is_verified", nullable = false)
+    private boolean isVerified = false;
+
     @PrePersist
     protected void onCreate() { createdAt = LocalDateTime.now(); }
 
@@ -56,4 +59,6 @@ public class User {
     public String getRole() { return role; }
     public void setRole(String role) { this.role = role; }
     public java.time.LocalDateTime getCreatedAt() { return createdAt; }
+    public boolean isVerified() { return isVerified; }
+    public void setVerified(boolean verified) { isVerified = verified; }
 }

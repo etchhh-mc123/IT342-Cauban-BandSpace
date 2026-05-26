@@ -1,6 +1,7 @@
 package edu.cit.cauban.bandspace.features.studios.model;
 
 import jakarta.persistence.*;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "rooms")
@@ -25,6 +26,25 @@ public class Room {
     // NEW: Status field to handle "AVAILABLE" or "MAINTENANCE"
     private String status = "AVAILABLE";
 
+    @Column(name = "updated_at")
+    private LocalDateTime updatedAt;
+
+    @Column(name = "display_order")
+    private int displayOrder = 0;
+
+    @Column(name = "image_url")
+    private String imageUrl;
+
+    @PrePersist
+    protected void onCreate() {
+        updatedAt = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        updatedAt = LocalDateTime.now();
+    }
+
     public Room() {}
 
     // Getters and Setters
@@ -42,4 +62,10 @@ public class Room {
     public void setPricePerHour(double pricePerHour) { this.pricePerHour = pricePerHour; }
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
+    public LocalDateTime getUpdatedAt() { return updatedAt; }
+    public void setUpdatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; }
+    public int getDisplayOrder() { return displayOrder; }
+    public void setDisplayOrder(int displayOrder) { this.displayOrder = displayOrder; }
+    public String getImageUrl() { return imageUrl; }
+    public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
 }

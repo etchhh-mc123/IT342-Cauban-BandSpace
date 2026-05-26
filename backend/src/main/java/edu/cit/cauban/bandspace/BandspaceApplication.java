@@ -6,6 +6,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
+import org.springframework.jdbc.core.JdbcTemplate;
 
 @SpringBootApplication
 public class BandspaceApplication {
@@ -15,8 +16,15 @@ public class BandspaceApplication {
     }
 
     @Bean
-    CommandLineRunner initDatabase(RoomRepository roomRepository) {
+    CommandLineRunner initDatabase(RoomRepository roomRepository, JdbcTemplate jdbcTemplate) {
         return args -> {
+            try {
+                System.out.println("Running schema migration for image_url...");
+                jdbcTemplate.execute("ALTER TABLE rooms ADD COLUMN IF NOT EXISTS image_url TEXT");
+            } catch (Exception e) {
+                System.err.println("Migration failed: " + e.getMessage());
+            }
+
             // Persistent Logic: Only add rooms if the database is currently empty
             if (roomRepository.count() == 0) {
                 System.out.println("Seeding initial studio data to Supabase...");
