@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.GravityCompat
@@ -25,7 +26,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tvUserName: TextView
     private lateinit var ivProfile: ImageView
 
-    private val EMULATOR_BASE_URL = "http://10.0.2.2:8080"
+    // REMOVED: Hardcoded EMULATOR_BASE_URL
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -74,6 +75,18 @@ class MainActivity : AppCompatActivity() {
             drawerLayout.closeDrawer(GravityCompat.START)
         }
 
+        // FIXED: Replace deprecated onBackPressed() with OnBackPressedCallback
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
+                    drawerLayout.closeDrawer(GravityCompat.START)
+                } else {
+                    isEnabled = false
+                    onBackPressedDispatcher.onBackPressed()
+                }
+            }
+        })
+
         findViewById<android.widget.Button>(R.id.btnBrowse)?.setOnClickListener {
             startActivity(Intent(this, StudiosActivity::class.java))
         }
@@ -117,12 +130,17 @@ class MainActivity : AppCompatActivity() {
     private fun updateSidebarUI() {
         tvUserName.text = sessionManager.getUserName()
         val rawProfilePic = sessionManager.getProfilePic()
-        val displayUrl = if (rawProfilePic != null && rawProfilePic.startsWith("http")) {
-            rawProfilePic
-        } else if (rawProfilePic != null && rawProfilePic.startsWith("/")) {
-            EMULATOR_BASE_URL + rawProfilePic
+
+        // --- UPDATED: Uses centralized UPLOAD_URL from RetrofitClient ---
+        val displayUrl = if (!rawProfilePic.isNullOrEmpty()) {
+            if (rawProfilePic.startsWith("http")) {
+                rawProfilePic
+            } else {
+                // Ensures the URL path is properly formatted regardless of leading slashes
+                RetrofitClient.UPLOAD_URL + rawProfilePic.removePrefix("/").removePrefix("uploads/")
+            }
         } else {
-            rawProfilePic
+            null
         }
 
         Glide.with(this)
@@ -132,11 +150,4 @@ class MainActivity : AppCompatActivity() {
             .into(ivProfile)
     }
 
-    override fun onBackPressed() {
-        if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
-            drawerLayout.closeDrawer(GravityCompat.START)
-        } else {
-            super.onBackPressed()
-        }
-    }
 }

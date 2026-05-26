@@ -4,7 +4,6 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.ImageView
 import android.widget.TextView
-import android.widget.Toast
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.GravityCompat
@@ -15,6 +14,7 @@ import com.bumptech.glide.Glide
 import com.google.android.material.navigation.NavigationView
 import edu.cit.cauban.bandspace.api.RetrofitClient
 import edu.cit.cauban.bandspace.model.Studio
+import edu.cit.cauban.bandspace.model.User
 import edu.cit.cauban.bandspace.util.SessionManager
 import retrofit2.Call
 import retrofit2.Callback
@@ -25,13 +25,14 @@ class StudiosActivity : AppCompatActivity() {
     private lateinit var drawerLayout: DrawerLayout
     private lateinit var sessionManager: SessionManager
     private lateinit var recyclerView: RecyclerView
+    private lateinit var tvUserName: TextView
+    private lateinit var ivProfile: ImageView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         sessionManager = SessionManager(this)
         setContentView(R.layout.activity_studios)
 
-        // 1. Setup Toolbar & Drawer Toggle
         val toolbar = findViewById<androidx.appcompat.widget.Toolbar>(R.id.toolbar)
         setSupportActionBar(toolbar)
 
@@ -40,39 +41,30 @@ class StudiosActivity : AppCompatActivity() {
         drawerLayout.addDrawerListener(toggle)
         toggle.syncState()
 
-        // 2. IMPORTANT: Setup the Header and Logout Listener[cite: 6]
         val navView = findViewById<NavigationView>(R.id.nav_view)
         val headerView = navView.getHeaderView(0)
 
-        val tvUserName = headerView.findViewById<TextView>(R.id.tvUserName)
-        val ivProfile = headerView.findViewById<ImageView>(R.id.ivProfilePic)
+        tvUserName = headerView.findViewById(R.id.tvUserName)
+        ivProfile = headerView.findViewById(R.id.ivProfilePic)
         val tvLogout = headerView.findViewById<TextView>(R.id.tvLogout)
 
-        // Populate header data[cite: 6]
-        tvUserName.text = sessionManager.getUserName()
-        Glide.with(this)
-            .load(sessionManager.getProfilePic())
-            .placeholder(R.drawable.ic_user_placeholder)
-            .circleCrop()
-            .into(ivProfile)
+        ivProfile.setOnClickListener {
+            startActivity(Intent(this, ProfileActivity::class.java))
+            drawerLayout.closeDrawer(GravityCompat.START)
+        }
 
-        // FIXED: Explicit logout logic for this activity[cite: 6]
         tvLogout.setOnClickListener {
-            Toast.makeText(this, "Logging out...", Toast.LENGTH_SHORT).show()
             sessionManager.logout()
             val intent = Intent(this, LoginActivity::class.java)
-            // Clear the backstack so the user can't press 'Back' to get back in[cite: 10]
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             startActivity(intent)
             finish()
         }
 
-        // 3. RecyclerView Setup
         recyclerView = findViewById(R.id.rvStudios)
         recyclerView.layoutManager = LinearLayoutManager(this)
         fetchStudios()
 
-        // 4. Handle Menu Item Navigation
         navView.setNavigationItemSelectedListener { menuItem ->
             when (menuItem.itemId) {
                 R.id.nav_home -> startActivity(Intent(this, MainActivity::class.java))
@@ -83,6 +75,53 @@ class StudiosActivity : AppCompatActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        updateSidebarUI()
+
+        val userId = sessionManager.getUserId()
+        if (userId != -1L) {
+            RetrofitClient.instance.getUserById(userId).enqueue(object : Callback<User> {
+                override fun onResponse(call: Call<User>, response: Response<User>) {
+                    if (response.isSuccessful && response.body() != null) {
+                        val freshUser = response.body()!!
+                        sessionManager.saveUserSession(
+                            freshUser.id,
+                            freshUser.firstName ?: "",
+                            freshUser.lastName ?: "",
+                            freshUser.bandName ?: "",
+                            freshUser.email ?: "",
+                            freshUser.profilePicture
+                        )
+                        updateSidebarUI()
+                    }
+                }
+                override fun onFailure(call: Call<User>, t: Throwable) {}
+            })
+        }
+    }
+
+    private fun updateSidebarUI() {
+        tvUserName.text = sessionManager.getUserName()
+        val rawProfilePic = sessionManager.getProfilePic()
+
+        val displayUrl = if (!rawProfilePic.isNullOrEmpty()) {
+            if (rawProfilePic.startsWith("http")) {
+                rawProfilePic
+            } else {
+                RetrofitClient.UPLOAD_URL + rawProfilePic.removePrefix("/").removePrefix("uploads/")
+            }
+        } else {
+            null
+        }
+
+        Glide.with(this)
+            .load(displayUrl)
+            .placeholder(R.drawable.ic_user_placeholder)
+            .circleCrop()
+            .into(ivProfile)
+    }
+
     private fun fetchStudios() {
         RetrofitClient.instance.getAllRooms().enqueue(object : Callback<List<Studio>> {
             override fun onResponse(call: Call<List<Studio>>, response: Response<List<Studio>>) {
@@ -91,17 +130,7 @@ class StudiosActivity : AppCompatActivity() {
                     recyclerView.adapter = StudioAdapter(studios)
                 }
             }
-            override fun onFailure(call: Call<List<Studio>>, t: Throwable) {
-                Toast.makeText(this@StudiosActivity, "Error: ${t.message}", Toast.LENGTH_SHORT).show()
-            }
+            override fun onFailure(call: Call<List<Studio>>, t: Throwable) {}
         })
-    }
-
-    override fun onBackPressed() {
-        if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
-            drawerLayout.closeDrawer(GravityCompat.START)
-        } else {
-            super.onBackPressed()
-        }
     }
 }

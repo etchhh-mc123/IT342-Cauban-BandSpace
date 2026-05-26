@@ -1,0 +1,273 @@
+/* ═══════════════════════════════════════════════
+   Profile.css — BandSpace Artist Settings (Dark)
+═══════════════════════════════════════════════ */
+
+.profile-page {
+  background-color: #0d0d0d;
+  min-height: 100vh;
+}
+
+.profile-container {
+  padding: 3rem 10%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* ─── Verification Banners ───────────────────── */
+.verify-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: rgba(255, 165, 0, 0.08);
+  border: 1px solid rgba(255, 165, 0, 0.3);
+  border-radius: 12px;
+  padding: 1.2rem 1.6rem;
+  margin-bottom: 1.8rem;
+  flex-wrap: wrap;
+}
+
+.verify-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.verify-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.verify-banner-title {
+  font-weight: 700;
+  color: #ffa500;
+  font-size: 0.95rem;
+  margin: 0 0 2px 0;
+}
+
+.verify-banner-sub {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.45);
+  margin: 0;
+}
+
+.verify-banner-btn {
+  background: rgba(255, 165, 0, 0.15);
+  color: #ffa500;
+  border: 1px solid rgba(255, 165, 0, 0.4);
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.verify-banner-btn:hover:not(:disabled) {
+  background: rgba(255, 165, 0, 0.25);
+  border-color: rgba(255, 165, 0, 0.7);
+}
+
+.verify-banner-btn:disabled {
+  opacity: 0.8;
+  cursor: default;
+}
+
+.verified-banner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(0, 200, 100, 0.08);
+  border: 1px solid rgba(0, 200, 100, 0.3);
+  border-radius: 12px;
+  padding: 1.2rem 1.6rem;
+  margin-bottom: 1.8rem;
+  font-size: 1.5rem;
+}
+
+.verified-banner .verify-banner-title {
+  color: #00c864;
+}
+
+
+/* ─── Page Title ─────────────────────────────── */
+.profile-page-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 2rem;
+  letter-spacing: -0.3px;
+}
+
+/* ─── Profile Card ───────────────────────────── */
+.profile-card {
+  background: #111111;
+  display: flex;
+  gap: 3.5rem;
+  padding: 3rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+/* ─── Left Column ────────────────────────────── */
+.profile-left {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.profile-img-wrapper {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  padding: 4px;
+  background: linear-gradient(135deg, #8b0000, #c0392b);
+  box-shadow: 0 0 30px rgba(139, 0, 0, 0.35);
+}
+
+.profile-main-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #111111;
+  background-color: #1a1a1a;
+}
+
+/* File Upload */
+input[type="file"] {
+  display: none;
+}
+
+.custom-file-upload {
+  display: inline-block;
+  padding: 9px 22px;
+  cursor: pointer;
+  background: rgba(139, 0, 0, 0.15);
+  color: rgba(255, 255, 255, 0.7);
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  border: 1px solid rgba(139, 0, 0, 0.35);
+  transition: all 0.2s;
+  font-family: 'Inter', sans-serif;
+}
+
+.custom-file-upload:hover {
+  background: rgba(139, 0, 0, 0.3);
+  color: #ffffff;
+  border-color: rgba(139, 0, 0, 0.6);
+}
+
+.helper-text {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.25);
+}
+
+/* ─── Right Column ───────────────────────────── */
+.profile-right {
+  flex: 1;
+}
+
+.profile-right h1 {
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+}
+
+.form-row {
+  display: flex;
+  gap: 1.2rem;
+}
+
+.input-group {
+  margin-bottom: 1.5rem;
+  width: 100%;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.45);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 8px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 11px 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9px;
+  font-size: 0.95rem;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+.input-group input:focus {
+  border-color: #8b0000;
+  box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.18);
+}
+
+.input-group input::placeholder {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.disabled-input {
+  background: rgba(255, 255, 255, 0.02) !important;
+  color: rgba(255, 255, 255, 0.3) !important;
+  cursor: not-allowed;
+  border-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* ─── Save Button ────────────────────────────── */
+.btn-save-profile {
+  background: linear-gradient(135deg, #8b0000, #c0392b);
+  color: #ffffff;
+  border: none;
+  padding: 13px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  font-size: 0.95rem;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.3px;
+  transition: all 0.25s ease;
+  box-shadow: 0 6px 20px rgba(139, 0, 0, 0.3);
+}
+
+.btn-save-profile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(139, 0, 0, 0.5);
+}
+
+/* ─── Responsive ─────────────────────────────── */
+@media (max-width: 768px) {
+  .profile-card {
+    flex-direction: column;
+    gap: 2rem;
+    padding: 2rem;
+  }
+
+  .profile-container {
+    padding: 2rem 5%;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+}

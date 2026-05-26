@@ -33,7 +33,8 @@ data class User(
     val lastName: String? = null,
     val bandName: String? = null,
     val email: String? = null,
-    val profilePicture: String? = null
+    val profilePicture: String? = null,
+    val verified: Boolean? = null
 )
 
 // 5. Studio Catalog Model
@@ -45,7 +46,8 @@ data class Studio(
     val capacity: Int = 0,
     val description: String = "",
     val equipmentList: String? = null,
-    val status: String = ""
+    val status: String = "",
+    val imageUrl: String? = null
 )
 
 // 6. Booking Model for reservations

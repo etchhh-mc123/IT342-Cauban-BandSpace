@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:paddingVertical="8dp">
+
+    <TextView
+        android:id="@+id/tvHourLabel"
+        android:layout_width="80dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:text="07:00 AM"
+        android:textColor="@color/text_muted"
+        android:textSize="12sp"
+        android:gravity="end"
+        android:paddingEnd="16dp"/>
+
+    <FrameLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1">
+
+        <TextView
+            android:id="@+id/tvAvailable"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="Available"
+            android:textColor="#555555"
+            android:textStyle="italic"
+            android:textSize="12sp"
+            android:gravity="center_vertical|start"
+            android:paddingStart="16dp"
+            android:visibility="visible"/>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cvBookedBlock"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            app:cardBackgroundColor="@color/accent_primary"
+            app:cardCornerRadius="6dp"
+            app:strokeWidth="0dp"
+            android:visibility="gone">
+            
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="8dp">
+                
+                <TextView
+                    android:id="@+id/tvBookingTimeRange"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/white"
+                    android:textStyle="bold"
+                    android:textSize="12sp"
+                    android:text="04:00 PM - 07:00 PM" />
+                    
+                <TextView
+                    android:id="@+id/tvBookingStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#FFCCCC"
+                    android:textSize="11sp"
+                    android:text="(CONFIRMED - 3h)"
+                    android:layout_marginTop="2dp"/>
+                    
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </FrameLayout>
+</LinearLayout>
