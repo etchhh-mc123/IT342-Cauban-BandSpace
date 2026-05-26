@@ -1,0 +1,485 @@
+/* ═══════════════════════════════════════════════
+   AdminCalendar.css — Booking Calendar Styles
+═══════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+.admin-calendar-container {
+    font-family: 'Inter', sans-serif;
+    color: #e8e8e8;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    height: 100%;
+}
+
+/* ─── Header Controls ─────────────────────────── */
+.cal-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.cal-nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.cal-nav-btn {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #ffffff;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    line-height: 1;
+}
+
+.cal-nav-btn:hover {
+    background: rgba(139, 0, 0, 0.4);
+    border-color: #8b0000;
+    color: #fff;
+}
+
+.cal-month-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+    min-width: 180px;
+    text-align: center;
+}
+
+.cal-room-filter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cal-room-filter label {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    white-space: nowrap;
+}
+
+.cal-room-filter select {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 8px 14px;
+    color: #ffffff;
+    font-size: 13px;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s;
+    min-width: 160px;
+}
+
+.cal-room-filter select:focus {
+    border-color: #8b0000;
+}
+
+.cal-room-filter select option {
+    background: #1a1a1a;
+    color: #ffffff;
+}
+
+/* ─── Body — Two Columns ─────────────────────── */
+.cal-body {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 20px;
+    flex: 1;
+    min-height: 400px;
+}
+
+/* ─── Monthly Grid ───────────────────────────── */
+.cal-month-grid {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 16px;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    align-content: start;
+}
+
+.cal-day-header {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.35);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 6px 0;
+}
+
+.cal-day-cell {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.15s;
+    gap: 3px;
+}
+
+.cal-day-cell.empty {
+    cursor: default;
+}
+
+.cal-day-cell:not(.empty):hover {
+    background: rgba(255,255,255,0.06);
+}
+
+.cal-day-cell.today .cal-day-number {
+    background: rgba(139, 0, 0, 0.4);
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #ff8080;
+}
+
+.cal-day-cell.selected {
+    background: rgba(139, 0, 0, 0.25);
+    border: 1px solid rgba(139, 0, 0, 0.5);
+}
+
+.cal-day-cell.selected .cal-day-number {
+    color: #ff6060;
+    font-weight: 700;
+}
+
+.cal-day-number {
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+}
+
+.cal-booking-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #c0392b;
+    display: block;
+}
+
+/* ─── Day Timeline ───────────────────────────── */
+.cal-timeline {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    max-height: 520px;
+}
+
+.cal-timeline-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    flex-shrink: 0;
+}
+
+.cal-timeline-header h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.cal-loading-badge {
+    background: rgba(139,0,0,0.3);
+    color: #ff8080;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+.cal-slots {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow-y: auto;
+}
+
+.cal-slot {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    align-items: flex-start;
+    gap: 10px;
+    min-height: 44px;
+    padding: 4px 0;
+}
+
+.cal-slot-bookings-container {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+}
+
+.conflict-slot {
+    background: rgba(220, 38, 38, 0.05);
+    border-radius: 8px;
+    outline: 1px solid rgba(220, 38, 38, 0.2);
+}
+
+.conflict-booking {
+    border: 1px solid #ef4444 !important;
+    animation: conflictPulse 2s infinite;
+}
+
+.conflict-alert {
+    font-size: 10px;
+    background: #ef4444;
+    color: white;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 800;
+}
+
+@keyframes conflictPulse {
+    0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); }
+    70% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+.cal-slot.booked {
+    cursor: pointer;
+}
+
+.cal-slot-time {
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.35);
+    text-align: right;
+    white-space: nowrap;
+    padding-top: 10px;
+}
+
+.cal-slot-booking {
+    border-radius: 8px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    transition: opacity 0.2s, transform 0.15s;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    cursor: pointer;
+}
+
+.cal-slot.booked:hover .cal-slot-booking {
+    opacity: 0.85;
+    transform: translateX(2px);
+}
+
+.slot-room-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+.slot-user-name {
+    font-size: 11px;
+    color: rgba(255,255,255,0.7);
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.slot-duration {
+    font-size: 10px;
+    background: rgba(255,255,255,0.15);
+    color: #ffffff;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.cal-slot-free-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.12);
+    padding-left: 4px;
+    font-style: italic;
+}
+
+/* ─── Booking Detail Popup ───────────────────── */
+.booking-detail-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(4px);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: overlayIn 0.2s ease;
+}
+
+@keyframes overlayIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.booking-detail-modal {
+    background: #161616;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 18px;
+    padding: 32px;
+    width: 100%;
+    max-width: 420px;
+    position: relative;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.7);
+    animation: modalIn 0.25s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+@keyframes modalIn {
+    from { opacity: 0; transform: scale(0.92) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.detail-close-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: rgba(255,255,255,0.07);
+    border: none;
+    color: rgba(255,255,255,0.5);
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.detail-close-btn:hover {
+    background: rgba(255,255,255,0.12);
+    color: #ffffff;
+}
+
+.detail-status-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #ffffff;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+}
+
+.detail-room-name {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+
+.detail-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 8px;
+}
+
+.detail-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    white-space: nowrap;
+}
+
+.detail-value {
+    font-size: 13px;
+    color: #ffffff;
+    font-weight: 500;
+    text-align: right;
+    word-break: break-all;
+}
+
+.detail-cancel-btn {
+    width: 100%;
+    padding: 12px;
+    background: rgba(220, 38, 38, 0.12);
+    border: 1px solid rgba(220, 38, 38, 0.35);
+    border-radius: 10px;
+    color: #f87171;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.detail-cancel-btn:hover:not(:disabled) {
+    background: rgba(220, 38, 38, 0.25);
+    border-color: rgba(220, 38, 38, 0.6);
+    color: #ffffff;
+}
+
+.detail-cancel-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ─── Scrollbar ──────────────────────────────── */
+.cal-timeline::-webkit-scrollbar,
+.cal-slots::-webkit-scrollbar {
+    width: 4px;
+}
+.cal-timeline::-webkit-scrollbar-track,
+.cal-slots::-webkit-scrollbar-track {
+    background: transparent;
+}
+.cal-timeline::-webkit-scrollbar-thumb,
+.cal-slots::-webkit-scrollbar-thumb {
+    background: rgba(139, 0, 0, 0.4);
+    border-radius: 4px;
+}
+
+/* ─── Responsive ─────────────────────────────── */
+@media (max-width: 768px) {
+    .cal-body {
+        grid-template-columns: 1fr;
+    }
+    .cal-controls {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

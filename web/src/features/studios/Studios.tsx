@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { fetchRooms } from '../api/roomApi';
-import Navbar from './components/Navbar'; 
-import BookingModal from './BookingModal';
-import './css/Studios.css';
+import { fetchRooms } from './roomApi';
+import Navbar from '../../pages/components/Navbar'; 
+import BookingModal from '../booking/BookingModal';
+import './Studios.css';
 
 const Studios: React.FC = () => {
     const [rooms, setRooms] = useState<any[]>([]);
@@ -60,7 +60,15 @@ const Studios: React.FC = () => {
                             {filteredRooms.map(room => (
                                 <div key={room.id} className={`studio-card-v2 ${room.status === 'MAINTENANCE' ? 'on-maintenance' : ''}`}>
                                     <div className="card-image-placeholder">
-                                        [Studio Pic Placeholder]
+                                        {room.imageUrl ? (
+                                            <img
+                                                src={`http://localhost:8081${room.imageUrl}`}
+                                                alt={room.name}
+                                                className="card-room-img"
+                                            />
+                                        ) : (
+                                            <div className="img-placeholder-inner">🎸</div>
+                                        )}
                                         {room.status === 'MAINTENANCE' && (
                                             <span className="badge-maintenance">MAINTENANCE</span>
                                         )}

@@ -18,7 +18,12 @@ class SessionManager(context: Context) {
     }
 
     fun getUserId(): Long = prefs.getLong("user_id", -1L)
-    fun getUserName(): String = "${prefs.getString("first_name", "")} ${prefs.getString("last_name", "")}"
+    fun getUserName(): String {
+        val first = prefs.getString("first_name", "") ?: ""
+        val last = prefs.getString("last_name", "") ?: ""
+        val fullName = "$first $last".trim()
+        return if (fullName.isEmpty()) "Guest Artist" else fullName
+    }
     fun getFirstName(): String? = prefs.getString("first_name", "")
     fun getLastName(): String? = prefs.getString("last_name", "")
     fun getBandName(): String? = prefs.getString("band_name", "The Increments")

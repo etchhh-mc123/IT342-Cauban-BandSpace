@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import api from '../api/axios';
-import Navbar from './components/Navbar'; // Import the dynamic component
-import './css/Bookings.css';
+import { Link, useNavigate } from 'react-router-dom';
+import api from '../../api/axios';
+import Navbar from '../../pages/components/Navbar'; // Import the dynamic component
+import './Bookings.css';
 
 interface Booking {
   id: number;
@@ -15,7 +15,29 @@ interface Booking {
   };
 }
 
+const formatTime = (timeStr: string) => {
+  const parts = timeStr.split(':');
+  if (parts.length < 2) return timeStr;
+  let h = parseInt(parts[0], 10);
+  const m = parts[1];
+  const suffix = h >= 12 ? 'PM' : 'AM';
+  h = h > 12 ? h - 12 : h === 0 ? 12 : h;
+  return `${h}:${m} ${suffix}`;
+};
+
+const computeEndTime = (timeStr: string, durationHours: number) => {
+  const parts = timeStr.split(':');
+  if (parts.length < 2) return timeStr;
+  let h = parseInt(parts[0], 10) + durationHours;
+  const m = parts[1];
+  const suffix = h >= 12 && h < 24 ? 'PM' : 'AM';
+  h = h % 24;
+  h = h > 12 ? h - 12 : h === 0 ? 12 : h;
+  return `${h}:${m} ${suffix}`;
+};
+
 const Bookings: React.FC = () => {
+  const navigate = useNavigate();
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -23,12 +45,14 @@ const Bookings: React.FC = () => {
     const fetchMyBookings = async () => {
       try {
         const userString = localStorage.getItem('user');
-        if (userString) {
-          const user = JSON.parse(userString);
-          // Fetching specific bookings for the logged-in user
-          const response = await api.get(`/bookings/user/${user.id}`);
-          setBookings(response.data);
+        if (!userString) {
+          navigate('/login');
+          return;
         }
+        const user = JSON.parse(userString);
+        // Fetching specific bookings for the logged-in user
+        const response = await api.get(`/bookings/user/${user.id}`);
+        setBookings(response.data);
       } catch (err) {
         console.error("Error fetching bookings:", err);
       } finally {
@@ -36,7 +60,7 @@ const Bookings: React.FC = () => {
       }
     };
     fetchMyBookings();
-  }, []);
+  }, [navigate]);
 
   return (
     <div className="bookings-page">
@@ -63,6 +87,7 @@ const Bookings: React.FC = () => {
                 <th>Studio</th>
                 <th>Date</th>
                 <th>Time</th>
+                <th>End Time</th>
                 <th>Duration</th>
                 <th>Status</th>
               </tr>
@@ -72,7 +97,8 @@ const Bookings: React.FC = () => {
                 <tr key={b.id}>
                   <td className="font-bold">{b.room.name}</td>
                   <td>{b.bookingDate}</td>
-                  <td>{b.startTime.substring(0, 5)}</td>
+                  <td>{formatTime(b.startTime)}</td>
+                  <td>{computeEndTime(b.startTime, b.durationHours)}</td>
                   <td>{b.durationHours} hr(s)</td>
                   <td>
                     <span className={`status-pill ${b.status.toLowerCase()}`}>

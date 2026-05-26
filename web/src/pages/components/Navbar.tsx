@@ -7,7 +7,7 @@ const Navbar: React.FC = () => {
   const navigate = useNavigate();
   const [user, setUser] = useState<any>(null);
 
-  const BACKEND_URL = 'http://localhost:8080';
+  const BACKEND_URL = 'http://localhost:8081'; // FIXED: was 8080, backend runs on 8081
 
   useEffect(() => {
     // 1. Instantly load local data

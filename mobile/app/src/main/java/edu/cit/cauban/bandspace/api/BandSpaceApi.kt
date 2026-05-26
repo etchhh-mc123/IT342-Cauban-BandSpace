@@ -7,12 +7,14 @@ import retrofit2.http.*
 interface BandSpaceApi {
 
     @POST("api/auth/register")
-    fun registerUser(@Body request: RegisterRequest): Call<AuthResponse>
+    fun registerUser(@Body request: RegisterRequest): Call<okhttp3.ResponseBody>
 
     @POST("api/auth/login")
     fun loginUser(@Body request: LoginRequest): Call<AuthResponse>
 
-    // --- NEW: Silently fetch fresh user data ---
+    @POST("api/auth/google")
+    fun googleLogin(@Body request: Map<String, String>): Call<AuthResponse>
+
     @GET("api/auth/{id}")
     fun getUserById(@Path("id") id: Long): Call<User>
 
@@ -21,6 +23,9 @@ interface BandSpaceApi {
 
     @POST("api/bookings")
     fun createBooking(@Body booking: Booking): Call<Booking>
+
+    @GET("api/bookings/room/{id}")
+    fun getBookingsByRoom(@Path("id") roomId: Long): Call<List<Booking>>
 
     @GET("api/bookings/user/{id}")
     fun getBookingsByUser(@Path("id") userId: Long): Call<List<Booking>>
@@ -34,4 +39,7 @@ interface BandSpaceApi {
         @Path("id") id: Long,
         @Part photo: okhttp3.MultipartBody.Part
     ): Call<okhttp3.ResponseBody>
+
+    @POST("api/auth/resend-verification")
+    fun resendVerification(@Body body: Map<String, Long>): Call<okhttp3.ResponseBody>
 }

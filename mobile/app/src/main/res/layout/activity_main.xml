@@ -4,7 +4,7 @@
     android:id="@+id/drawer_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF">
+    android:background="@color/bg_deep">
 
     <!-- Main Content Area -->
     <LinearLayout
@@ -12,18 +12,25 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
-        <!-- Toolbar: Handles the Hamburger Menu toggle[cite: 6] -->
+        <!-- Dark Toolbar -->
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/toolbar"
+            style="@style/DarkToolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="#FFFFFF"
             app:title="BandSpace"
-            app:titleTextColor="#800000" />
+            app:titleTextColor="@color/text_primary" />
+
+        <!-- Bottom border accent line -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/border_subtle" />
 
         <ScrollView
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="match_parent"
+            android:background="@color/bg_deep">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -31,117 +38,167 @@
                 android:orientation="vertical"
                 android:padding="24dp">
 
+                <!-- Hero Text -->
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="Secure Your Sound.\nBook Your Space."
-                    android:textSize="36sp"
+                    android:textSize="34sp"
                     android:textStyle="bold"
-                    android:textColor="#800000"
+                    android:textColor="@color/text_primary"
                     android:gravity="center"
-                    android:layout_marginTop="20dp" />
+                    android:layout_marginTop="20dp"
+                    android:lineSpacingMultiplier="1.15" />
 
-                <Button
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Premium rehearsal studios exclusively for CIT-U bands."
+                    android:textSize="14sp"
+                    android:textColor="@color/text_muted"
+                    android:gravity="center"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="32dp"/>
+
+                <!-- Browse Button -->
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnBrowse"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="54dp"
                     android:text="Browse Studios"
-                    android:backgroundTint="#800000"
-                    android:textColor="#FFFFFF"
-                    android:layout_marginTop="32dp" />
+                    android:textColor="@color/white"
+                    android:textStyle="bold"
+                    android:textSize="15sp"
+                    app:backgroundTint="@color/accent_primary"
+                    app:cornerRadius="10dp"
+                    app:elevation="0dp"
+                    android:layout_marginBottom="48dp" />
 
-                <!-- 1. Premium Gear -->
-                <LinearLayout
+                <!-- Feature 1: Premium Gear -->
+                <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:layout_marginTop="48dp">
-                    <ImageView
-                        android:layout_width="60dp"
-                        android:layout_height="60dp"
-                        android:src="@android:drawable/ic_menu_manage"
-                        app:tint="#800000" />
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Premium Gear"
-                        android:textSize="20sp"
-                        android:textStyle="bold"
-                        android:textColor="#800000"
-                        android:layout_marginTop="8dp" />
-                    <TextView
+                    android:layout_marginBottom="16dp"
+                    app:cardBackgroundColor="@color/bg_surface"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="0dp">
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Access to high-quality amps, drum kits, and PA systems maintained by the university administration."
-                        android:textColor="#666666"
-                        android:layout_marginTop="4dp" />
-                </LinearLayout>
+                        android:orientation="vertical"
+                        android:padding="20dp">
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:src="@android:drawable/ic_menu_manage"
+                            app:tint="@color/accent_primary"
+                            android:layout_marginBottom="10dp"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Premium Gear"
+                            android:textSize="17sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/text_primary"
+                            android:layout_marginBottom="6dp" />
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Access to high-quality amps, drum kits, and PA systems maintained by the university administration."
+                            android:textColor="@color/text_muted"
+                            android:textSize="13sp"
+                            android:lineSpacingMultiplier="1.4"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
 
-                <!-- 2. Instant Booking -->
-                <LinearLayout
+                <!-- Feature 2: Instant Booking -->
+                <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:layout_marginTop="32dp">
-                    <ImageView
-                        android:layout_width="60dp"
-                        android:layout_height="60dp"
-                        android:src="@android:drawable/ic_menu_today"
-                        app:tint="#800000" />
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Instant Booking"
-                        android:textSize="20sp"
-                        android:textStyle="bold"
-                        android:textColor="#800000"
-                        android:layout_marginTop="8dp" />
-                    <TextView
+                    android:layout_marginBottom="16dp"
+                    app:cardBackgroundColor="@color/bg_surface"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="0dp">
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="View real-time availability and secure your time slot instantly."
-                        android:textColor="#666666"
-                        android:layout_marginTop="4dp" />
-                </LinearLayout>
+                        android:orientation="vertical"
+                        android:padding="20dp">
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:src="@android:drawable/ic_menu_today"
+                            app:tint="@color/accent_primary"
+                            android:layout_marginBottom="10dp"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Instant Booking"
+                            android:textSize="17sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/text_primary"
+                            android:layout_marginBottom="6dp" />
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="View real-time availability and secure your time slot instantly."
+                            android:textColor="@color/text_muted"
+                            android:textSize="13sp"
+                            android:lineSpacingMultiplier="1.4"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
 
-                <!-- 3. Exclusive Access -->
-                <LinearLayout
+                <!-- Feature 3: Exclusive Access -->
+                <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:layout_marginTop="32dp"
-                    android:layout_marginBottom="40dp">
-                    <ImageView
-                        android:layout_width="60dp"
-                        android:layout_height="60dp"
-                        android:src="@android:drawable/ic_lock_idle_lock"
-                        app:tint="#800000" />
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Exclusive Access"
-                        android:textSize="20sp"
-                        android:textStyle="bold"
-                        android:textColor="#800000"
-                        android:layout_marginTop="8dp" />
-                    <TextView
+                    android:layout_marginBottom="40dp"
+                    app:cardBackgroundColor="@color/bg_surface"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="0dp">
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Dedicated exclusively for verified student bands of CIT-U."
-                        android:textColor="#666666"
-                        android:layout_marginTop="4dp" />
-                </LinearLayout>
+                        android:orientation="vertical"
+                        android:padding="20dp">
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:src="@android:drawable/ic_lock_idle_lock"
+                            app:tint="@color/accent_primary"
+                            android:layout_marginBottom="10dp"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Exclusive Access"
+                            android:textSize="17sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/text_primary"
+                            android:layout_marginBottom="6dp" />
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Dedicated exclusively for verified student bands of CIT-U."
+                            android:textColor="@color/text_muted"
+                            android:textSize="13sp"
+                            android:lineSpacingMultiplier="1.4"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
             </LinearLayout>
         </ScrollView>
     </LinearLayout>
 
-    <!-- Sidebar: NavigationView must use @+id/nav_view[cite: 6] -->
+    <!-- Sidebar Navigation Drawer -->
     <com.google.android.material.navigation.NavigationView
         android:id="@+id/nav_view"
         android:layout_width="wrap_content"
         android:layout_height="match_parent"
         android:layout_gravity="start"
+        android:background="@color/bg_surface"
         app:headerLayout="@layout/nav_header"
-        app:menu="@menu/drawer_menu" />
+        app:menu="@menu/drawer_menu"
+        app:itemTextColor="@color/text_muted"
+        app:itemIconTint="@color/accent_primary" />
 
 </androidx.drawerlayout.widget.DrawerLayout>
