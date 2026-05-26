@@ -46,7 +46,7 @@ class HomeActivity : AppCompatActivity() {
             Log.e("HomeActivity", "Result not OK: ${result.resultCode}")
         }
     }
-
+//damn
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
